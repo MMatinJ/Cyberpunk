@@ -7,9 +7,9 @@
     <meta id="meta-theme" name="theme-color" content="#06070f" />
     <meta
       name="description"
-      content="سرور تیم‌اسپیک سیرک؛ جمعی گرم و رنک‌بندی فعال."
+      content="سرور تیم‌اسپیک سایبرپاینک؛ جمعی گرم و رنک‌بندی فعال."
     />
-    <title>سیرک | سرور تیم‌اسپیک</title>
+    <title>سایبرپاینک | سرور تیم‌اسپیک</title>
     <link
       rel="icon"
       href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%2322d3ee'/%3E%3Cstop offset='.5' stop-color='%23818cf8'/%3E%3Cstop offset='1' stop-color='%23f472b6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='24' height='24' rx='6' fill='url(%23g)'/%3E%3Cpath d='M12 5.5 5.2 18.5h13.6L12 5.5Z' fill='none' stroke='%23fff' stroke-width='1.5' stroke-linejoin='round'/%3E%3Cpath d='M12 5.5v13' stroke='%23fff' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E"
@@ -156,6 +156,10 @@
         --header: rgba(7, 9, 18, 0.66);
         --shadow: 0 34px 80px -38px rgba(0, 0, 0, 0.95);
         --glow: rgba(129, 140, 248, 0.55);
+        --glass-a: rgba(255, 255, 255, 0.1);
+        --glass-b: rgba(255, 255, 255, 0.028);
+        --rim-a: rgba(255, 255, 255, 0.3);
+        --rim-b: rgba(255, 255, 255, 0.03);
 
         --r-xl: 28px;
         --r-lg: 20px;
@@ -188,6 +192,10 @@
         --header: rgba(248, 250, 255, 0.72);
         --shadow: 0 34px 80px -42px rgba(30, 41, 90, 0.4);
         --glow: rgba(99, 102, 241, 0.42);
+        --glass-a: rgba(255, 255, 255, 0.8);
+        --glass-b: rgba(255, 255, 255, 0.45);
+        --rim-a: rgba(255, 255, 255, 0.95);
+        --rim-b: rgba(15, 23, 42, 0.07);
 
         color-scheme: light;
       }
@@ -401,40 +409,27 @@
          ============================================================ */
       header {
         position: sticky;
-        top: 0;
+        top: 12px;
         z-index: 60;
         display: flex;
         align-items: center;
         justify-content: space-between;
         gap: 16px;
-        padding: 13px clamp(16px, 5vw, 46px);
+        margin: 12px clamp(12px, 3vw, 28px) 0;
+        padding: 10px clamp(14px, 3vw, 26px);
+        border-radius: 18px;
+        border: 1px solid var(--edge);
         background: var(--header);
-        border-bottom: 0;
-        backdrop-filter: blur(18px) saturate(160%);
-        -webkit-backdrop-filter: blur(18px) saturate(160%);
+        backdrop-filter: blur(20px) saturate(165%);
+        -webkit-backdrop-filter: blur(20px) saturate(165%);
+        box-shadow: 0 22px 48px -34px rgba(0, 0, 0, 0.9);
         transition:
           background-color 0.6s var(--ease),
           box-shadow 0.4s var(--ease),
           border-color 0.4s var(--ease);
       }
-      header::after {
-        content: "";
-        position: absolute;
-        right: 0;
-        bottom: 0;
-        left: 0;
-        height: 1px;
-        background: linear-gradient(
-          90deg,
-          transparent,
-          var(--line-strong) 18%,
-          var(--line-strong) 82%,
-          transparent
-        );
-        pointer-events: none;
-      }
       header.scrolled {
-        box-shadow: 0 18px 44px -34px rgba(0, 0, 0, 0.9);
+        box-shadow: 0 28px 58px -30px rgba(0, 0, 0, 0.95);
       }
 
       .logo {
@@ -850,11 +845,13 @@
         margin: 0 auto 24px;
         padding: 6px;
         border-radius: 18px;
-        border: 1px solid var(--line);
-        background: var(--card);
-        backdrop-filter: blur(16px);
-        -webkit-backdrop-filter: blur(16px);
-        box-shadow: 0 22px 52px -34px rgba(0, 0, 0, 0.8);
+        border: 1px solid var(--edge);
+        background: linear-gradient(165deg, var(--glass-a), var(--glass-b));
+        backdrop-filter: blur(24px) saturate(160%);
+        -webkit-backdrop-filter: blur(24px) saturate(160%);
+        box-shadow:
+          inset 0 1px 0 rgba(255, 255, 255, 0.07),
+          0 22px 52px -34px rgba(0, 0, 0, 0.8);
         overflow-x: auto;
         overflow-y: hidden;
         scrollbar-width: none;
@@ -924,19 +921,26 @@
         border-radius: var(--r-xl);
         border: 1px solid transparent;
         background:
-          linear-gradient(168deg, var(--card-2), var(--card) 58%) padding-box,
+          linear-gradient(165deg, var(--glass-a), var(--glass-b) 62%)
+            padding-box,
           linear-gradient(
-              90deg,
-              transparent 0%,
-              var(--edge) 15%,
-              var(--edge) 85%,
-              transparent 100%
+              180deg,
+              var(--rim-a) 0%,
+              var(--rim-b) 26%,
+              transparent 70%
             )
             border-box;
-        backdrop-filter: blur(22px) saturate(140%);
-        -webkit-backdrop-filter: blur(22px) saturate(140%);
-        box-shadow: var(--shadow);
+        backdrop-filter: blur(30px) saturate(175%);
+        -webkit-backdrop-filter: blur(30px) saturate(175%);
+        box-shadow:
+          inset 0 1px 0 rgba(255, 255, 255, 0.09),
+          var(--shadow);
         overflow: hidden;
+      }
+      [data-theme="light"] .card {
+        box-shadow:
+          inset 0 1px 0 rgba(255, 255, 255, 0.9),
+          var(--shadow);
       }
 
       .card h2 {
@@ -1976,6 +1980,12 @@
         .addr .value {
           margin-inline-end: auto;
         }
+        header {
+          top: 8px;
+          margin: 8px 10px 0;
+          padding: 8px 12px;
+          border-radius: 15px;
+        }
         .hero {
           padding-top: 34px;
         }
@@ -2028,7 +2038,7 @@
 
     <!-- ================= HEADER ================= -->
     <header id="site-header">
-      <a class="logo" href="#top" aria-label="سیرک">
+      <a class="logo" href="#top" aria-label="سایبرپاینک">
         <span class="logo-mark" aria-hidden="true">
           <svg
             viewBox="0 0 24 24"
@@ -2043,7 +2053,7 @@
             <path d="M7.4 20 12 12l4.6 8" />
           </svg>
         </span>
-        <span class="logo-text">سیرک</span>
+        <span class="logo-text">سایبرپاینک</span>
       </a>
 
       <div class="header-actions">
@@ -2132,10 +2142,10 @@
           تیم‌اسپیک ۳ · جامعه فعال
         </span>
 
-        <h1 class="title" data-reveal style="--d: 70ms">سیرک</h1>
+        <h1 class="title" data-reveal style="--d: 70ms">سایبرپاینک</h1>
 
         <p class="lead" data-reveal style="--d: 150ms">
-          سرور تیم‌اسپیک سیرک؛ جمعی گرم و رنک‌بندی فعال.
+          سرور تیم‌اسپیک سایبرپاینک؛ جمعی گرم و رنک‌بندی فعال.
         </p>
 
         <div class="hero-actions" data-reveal style="--d: 230ms">
@@ -2767,8 +2777,8 @@
           data-panel="members"
         >
           <div class="card">
-            <h2>مدیران سرور</h2>
-            <p class="sub">لیست مدیران و سازنده‌های سیرک.</p>
+            <h2>مدیر سرور</h2>
+            <p class="sub">مالک و سازنده‌ی سایبرپاینک.</p>
             <div class="members" id="member-list"></div>
           </div>
         </div>
@@ -2829,7 +2839,7 @@
     </main>
 
     <footer>
-      <b>سیرک</b> © ۱۴۰۵
+      <b>سایبرپاینک</b> © ۱۴۰۵
       <a class="admin-link" href="#admin" id="admin-open">پنل مدیریت</a>
     </footer>
 
@@ -2858,7 +2868,7 @@
             </span>
             <div>
               <div class="admin-title" id="admin-title">پنل مدیریت</div>
-              <div class="admin-sub">تیکت‌ها و درخواست‌های سیرک</div>
+              <div class="admin-sub">تیکت‌ها و درخواست‌های سایبرپاینک</div>
             </div>
           </div>
 
@@ -3579,14 +3589,8 @@
 
         var MEMBERS = [
           {
-            name: "Amir Pl",
+            name: "Matin Jaf",
             role: "Owner",
-            github: "https://github.com/RixoMan",
-            telegram: "rixoman",
-          },
-          {
-            name: "Matin J",
-            role: "Co Owner",
             github: "https://github.com/MMatinJ",
             telegram: "luckylucifer10",
           },
