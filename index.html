@@ -19,7 +19,7 @@
       /* set theme before first paint (no flash) */
       (function () {
         try {
-          var t = localStorage.getItem("sirq-theme");
+          var t = localStorage.getItem("cyberpunk-theme");
           if (t !== "light" && t !== "dark") {
             t = window.matchMedia("(prefers-color-scheme: light)").matches
               ? "light"
@@ -1281,7 +1281,7 @@
         align-items: center;
         gap: 13px;
         padding: 15px 16px;
-        border-radius: 17px;
+        border-radius: 20px;
         border: 1px solid var(--line);
         background: var(--card);
         transition:
@@ -3067,7 +3067,7 @@
             );
           }
           try {
-            localStorage.setItem("sirq-theme", theme);
+            localStorage.setItem("cyberpunk-theme", theme);
           } catch (e) {}
           if (window.__particles) window.__particles.refresh();
         }
@@ -3164,11 +3164,11 @@
         /* ------------------------------------------------------------
            SETTINGS  (change these)
            ------------------------------------------------------------ */
-        var SIRQ = {
+        var CONFIG = {
           /*
            * اگر می‌خوای تیکت‌های همه‌ی کاربرا اینجا بیاد، یک دیتابیس رایگان
            * Firebase Realtime بساز و آدرسش رو همین‌جا بذار. مثال:
-           * "https://sirq-1234-default-rtdb.firebaseio.com"
+           * "https://cyberpunk-1234-default-rtdb.firebaseio.com"
            * خالی بذاری، تیکت‌ها فقط تو همین مرورگر ذخیره می‌شن.
            */
           dbUrl: "https://cyberpunk-a1ffa-default-rtdb.firebaseio.com",
@@ -3188,8 +3188,8 @@
            TICKET STORE  (Firebase REST یا localStorage)
            ------------------------------------------------------------ */
         var TicketStore = (function () {
-          var KEY = "sirq-tickets-v1";
-          var base = (SIRQ.dbUrl || "").replace(/\/+$/, "");
+          var KEY = "cyberpunk-tickets-v1";
+          var base = (CONFIG.dbUrl || "").replace(/\/+$/, "");
 
           function readLocal() {
             try {
@@ -3317,12 +3317,12 @@
             // اگر اینترنت/دیتابیس جواب نداد، حداقل تو همین مرورگر ذخیره بشه
             try {
               var list = JSON.parse(
-                localStorage.getItem("sirq-tickets-v1") || "[]",
+                localStorage.getItem("cyberpunk-tickets-v1") || "[]",
               );
               ticket.id = "L" + Date.now().toString(36);
               list.push(ticket);
               localStorage.setItem(
-                "sirq-tickets-v1",
+                "cyberpunk-tickets-v1",
                 JSON.stringify(list.slice(-400)),
               );
             } catch (e) {}
@@ -3619,7 +3619,7 @@
             name: "Matin Jaf",
             role: "Owner",
             github: "https://github.com/MMatinJ",
-            telegram: "luckylucifer10",
+            telegram: "mmatinjaf",
           },
         ];
 
@@ -3907,15 +3907,15 @@
 
           function isLogged() {
             try {
-              return sessionStorage.getItem("sirq-admin") === "1";
+              return sessionStorage.getItem("cyberpunk-admin") === "1";
             } catch (e) {
               return false;
             }
           }
           function setLogged(v) {
             try {
-              if (v) sessionStorage.setItem("sirq-admin", "1");
-              else sessionStorage.removeItem("sirq-admin");
+              if (v) sessionStorage.setItem("cyberpunk-admin", "1");
+              else sessionStorage.removeItem("cyberpunk-admin");
             } catch (e) {}
           }
           function esc(s) {
@@ -3971,7 +3971,7 @@
               note.innerHTML =
                 "<b>حالت آفلاین:</b> تیکت‌ها فقط روی همین مرورگر ذخیره می‌شن. " +
                 "برای دیدن تیکت همه‌ی کاربرا، آدرس دیتابیس Firebase رو در " +
-                "<b>SIRQ.dbUrl</b> بذار.";
+                "<b>CONFIG.dbUrl</b> بذار.";
             }
             load();
           }
@@ -4135,7 +4135,7 @@
 
           loginForm.addEventListener("submit", function (e) {
             e.preventDefault();
-            if (passInput.value === SIRQ.adminPassword) {
+            if (passInput.value === CONFIG.adminPassword) {
               logged = true;
               setLogged(true);
               errEl.textContent = "";
@@ -4195,7 +4195,7 @@
             });
             var a = document.createElement("a");
             a.href = URL.createObjectURL(blob);
-            a.download = "sirq-tickets.json";
+            a.download = "cyberpunk-tickets.json";
             document.body.appendChild(a);
             a.click();
             a.remove();
