@@ -139,6 +139,7 @@
         --c2: #818cf8;
         --c3: #f472b6;
         --grad: linear-gradient(120deg, var(--c1), var(--c2) 52%, var(--c3));
+        --btn-grad: linear-gradient(120deg, #0e7490, #4338ca 55%, #7e22ce);
 
         --p1: 34, 211, 238;
         --p2: 129, 140, 248;
@@ -175,6 +176,7 @@
         --c2: #6366f1;
         --c3: #db2777;
         --grad: linear-gradient(120deg, var(--c1), var(--c2) 52%, var(--c3));
+        --btn-grad: linear-gradient(120deg, #0891b2, #4f46e5 55%, #9333ea);
 
         --p1: 8, 145, 178;
         --p2: 99, 102, 241;
@@ -483,6 +485,8 @@
         -webkit-background-clip: text;
         background-clip: text;
         color: transparent;
+        line-height: 1.15;
+        padding-bottom: 0.16em;
       }
 
       .header-actions {
@@ -652,11 +656,14 @@
 
       .title {
         position: relative;
-        margin: 20px 0 10px;
+        /* padding keeps the background box taller than the glyphs,
+           otherwise the tail of «پ» gets clipped by background-clip: text */
+        margin: 18px -0.1em 4px;
+        padding: 0.02em 0.1em 0.22em;
         font-family: var(--font-display);
         font-weight: 800;
-        font-size: clamp(3.6rem, 11.5vw, 7.8rem);
-        line-height: 0.98;
+        font-size: clamp(3.4rem, 11vw, 7.4rem);
+        line-height: 1.05;
         letter-spacing: -0.02em;
         background: var(--grad);
         background-size: 220% 100%;
@@ -701,6 +708,7 @@
         text-decoration: none;
         cursor: pointer;
         overflow: hidden;
+        background-color: transparent;
         transition:
           transform 0.35s var(--ease),
           box-shadow 0.35s,
@@ -719,14 +727,18 @@
 
       .btn-primary {
         color: #fff;
-        background-image: var(--grad);
-        background-size: 180% 100%;
-        box-shadow: 0 18px 44px -20px var(--glow);
+        background-color: #4338ca;
+        background-image: var(--btn-grad);
+        box-shadow:
+          0 18px 44px -20px var(--glow),
+          inset 0 1px 0 rgba(255, 255, 255, 0.18);
       }
       .btn-primary:hover {
         transform: translateY(-2px);
-        background-position: 100% 0;
-        box-shadow: 0 26px 54px -20px var(--glow);
+        box-shadow:
+          0 26px 54px -20px var(--glow),
+          inset 0 1px 0 rgba(255, 255, 255, 0.22);
+        filter: brightness(1.08);
       }
       .btn-primary::after {
         content: "";
@@ -735,7 +747,7 @@
         background: linear-gradient(
           110deg,
           transparent 25%,
-          rgba(255, 255, 255, 0.38) 48%,
+          rgba(255, 255, 255, 0.22) 48%,
           transparent 72%
         );
         transform: translateX(-130%);
@@ -867,7 +879,7 @@
         left: 0;
         width: 0;
         border-radius: 13px;
-        background: var(--grad);
+        background: var(--btn-grad);
         box-shadow: 0 14px 30px -16px var(--glow);
         transition:
           transform 0.5s var(--ease),
@@ -1394,6 +1406,8 @@
         color: transparent;
         font-family: var(--font-display);
         font-weight: 700;
+        line-height: 1.3;
+        padding-bottom: 0.12em;
       }
 
       .toast {
@@ -3134,7 +3148,11 @@
           btn.addEventListener("click", function () {
             var row = btn.closest(".addr");
             var shown = row ? row.querySelector(".value") : null;
-            var text = ((shown ? shown.textContent : "") || btn.getAttribute("data-copy") || "").trim();
+            var text = (
+              (shown ? shown.textContent : "") ||
+              btn.getAttribute("data-copy") ||
+              ""
+            ).trim();
             copyValue(text, btn);
           });
         });
@@ -3149,9 +3167,9 @@
            * "https://sirq-1234-default-rtdb.firebaseio.com"
            * خالی بذاری، تیکت‌ها فقط تو همین مرورگر ذخیره می‌شن.
            */
-          dbUrl: "https://sirk-2aae5-default-rtdb.firebaseio.com",
+          dbUrl: "https://cyberpunk-a1ffa-default-rtdb.firebaseio.com",
           // رمز ورود پنل مدیریت — عوضش کن
-          adminPassword: "sirq1405",
+          adminPassword: "12345",
         };
 
         var TYPE_LABEL = {
@@ -3187,14 +3205,18 @@
             });
           }
           function newId() {
-            return "L" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+            return (
+              "L" +
+              Date.now().toString(36) +
+              Math.random().toString(36).slice(2, 6)
+            );
           }
 
           return {
             online: !!base,
             list: function () {
               if (!base) return Promise.resolve(sortDesc(readLocal()));
-              return fetch(base + "/tickets.json")
+              return fetch(base + "/tickets.json", { cache: "no-store" })
                 .then(function (res) {
                   if (!res.ok) throw new Error("read");
                   return res.json();
@@ -3220,6 +3242,7 @@
               }
               return fetch(base + "/tickets.json", {
                 method: "POST",
+                cache: "no-store",
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify(ticket),
               }).then(function (res) {
@@ -3914,7 +3937,11 @@
             }
           }
           function statusLabel(s) {
-            return s === "done" ? "انجام‌شده" : s === "read" ? "خوانده‌شده" : "جدید";
+            return s === "done"
+              ? "انجام‌شده"
+              : s === "read"
+                ? "خوانده‌شده"
+                : "جدید";
           }
 
           function showLogin() {
