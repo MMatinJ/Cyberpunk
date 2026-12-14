@@ -1,0 +1,4177 @@
+<!doctype html>
+<html lang="fa" dir="rtl" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark light" />
+    <meta id="meta-theme" name="theme-color" content="#06070f" />
+    <meta
+      name="description"
+      content="سرور تیم‌اسپیک سیرک؛ جمعی گرم و رنک‌بندی فعال."
+    />
+    <title>سیرک | سرور تیم‌اسپیک</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%2322d3ee'/%3E%3Cstop offset='.5' stop-color='%23818cf8'/%3E%3Cstop offset='1' stop-color='%23f472b6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='24' height='24' rx='6' fill='url(%23g)'/%3E%3Cpath d='M12 5.5 5.2 18.5h13.6L12 5.5Z' fill='none' stroke='%23fff' stroke-width='1.5' stroke-linejoin='round'/%3E%3Cpath d='M12 5.5v13' stroke='%23fff' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E"
+    />
+
+    <script>
+      /* set theme before first paint (no flash) */
+      (function () {
+        try {
+          var t = localStorage.getItem("sirq-theme");
+          if (t !== "light" && t !== "dark") {
+            t = window.matchMedia("(prefers-color-scheme: light)").matches
+              ? "light"
+              : "dark";
+          }
+          document.documentElement.setAttribute("data-theme", t);
+        } catch (e) {
+          document.documentElement.setAttribute("data-theme", "dark");
+        }
+      })();
+    </script>
+
+    <noscript>
+      <style>
+        [data-reveal] {
+          opacity: 1 !important;
+          transform: none !important;
+        }
+      </style>
+    </noscript>
+    <style>
+      /* ============================================================
+         FONTS  (local first, CDN as fallback)
+         ============================================================ */
+      @font-face {
+        font-family: "Vazirmatn";
+        src:
+          url("assets/fonts/Vazirmatn-Regular.woff2") format("woff2"),
+          url("https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/fonts/webfonts/Vazirmatn-Regular.woff2")
+            format("woff2");
+        font-weight: 400;
+        font-style: normal;
+        font-display: swap;
+      }
+      @font-face {
+        font-family: "Vazirmatn";
+        src:
+          url("assets/fonts/Vazirmatn-Medium.woff2") format("woff2"),
+          url("https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/fonts/webfonts/Vazirmatn-Medium.woff2")
+            format("woff2");
+        font-weight: 500;
+        font-style: normal;
+        font-display: swap;
+      }
+      @font-face {
+        font-family: "Vazirmatn";
+        src:
+          url("assets/fonts/Vazirmatn-SemiBold.woff2") format("woff2"),
+          url("https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/fonts/webfonts/Vazirmatn-SemiBold.woff2")
+            format("woff2");
+        font-weight: 600;
+        font-style: normal;
+        font-display: swap;
+      }
+      @font-face {
+        font-family: "Vazirmatn";
+        src:
+          url("assets/fonts/Vazirmatn-Bold.woff2") format("woff2"),
+          url("https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/fonts/webfonts/Vazirmatn-Bold.woff2")
+            format("woff2");
+        font-weight: 700;
+        font-style: normal;
+        font-display: swap;
+      }
+      @font-face {
+        font-family: "Vazirmatn";
+        src:
+          url("assets/fonts/Vazirmatn-ExtraBold.woff2") format("woff2"),
+          url("https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/fonts/webfonts/Vazirmatn-ExtraBold.woff2")
+            format("woff2");
+        font-weight: 800;
+        font-style: normal;
+        font-display: swap;
+      }
+      @font-face {
+        font-family: "Vazirmatn";
+        src:
+          url("assets/fonts/Vazirmatn-Black.woff2") format("woff2"),
+          url("https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/fonts/webfonts/Vazirmatn-Black.woff2")
+            format("woff2");
+        font-weight: 900;
+        font-style: normal;
+        font-display: swap;
+      }
+
+      @font-face {
+        font-family: "Baloo Bhaijaan 2";
+        src:
+          url("assets/fonts/BalooBhaijaan2-arabic.woff2") format("woff2"),
+          url("https://fonts.gstatic.com/s/baloobhaijaan2/v21/zYX9KUwuEqdVGqM8tPDdAA_Y-_bMAIRsdO_q.woff2")
+            format("woff2");
+        font-weight: 400 800;
+        font-style: normal;
+        font-display: swap;
+      }
+      @font-face {
+        font-family: "Baloo Bhaijaan 2";
+        src:
+          url("assets/fonts/BalooBhaijaan2-latin.woff2") format("woff2"),
+          url("https://fonts.gstatic.com/s/baloobhaijaan2/v21/zYX9KUwuEqdVGqM8tPDdAA_Y-_bMAIFsdA.woff2")
+            format("woff2");
+        font-weight: 400 800;
+        font-style: normal;
+        font-display: swap;
+      }
+
+      /* ============================================================
+         THEME TOKENS
+         ============================================================ */
+      :root {
+        --font-sans:
+          "Vazirmatn", ui-sans-serif, system-ui, "Segoe UI", Tahoma, sans-serif;
+        --font-display:
+          "Baloo Bhaijaan 2", "Vazirmatn", ui-sans-serif, sans-serif;
+
+        --c1: #22d3ee;
+        --c2: #818cf8;
+        --c3: #f472b6;
+        --grad: linear-gradient(120deg, var(--c1), var(--c2) 52%, var(--c3));
+
+        --p1: 34, 211, 238;
+        --p2: 129, 140, 248;
+
+        --bg: #06070f;
+        --bg-2: #0a0c18;
+        --text: #e9eefc;
+        --muted: #8f99b8;
+        --line: rgba(148, 163, 184, 0.14);
+        --line-strong: rgba(148, 163, 184, 0.3);
+        --edge: rgba(148, 163, 184, 0.26);
+        --card: rgba(255, 255, 255, 0.045);
+        --card-2: rgba(255, 255, 255, 0.08);
+        --input: rgba(255, 255, 255, 0.05);
+        --header: rgba(7, 9, 18, 0.66);
+        --shadow: 0 34px 80px -38px rgba(0, 0, 0, 0.95);
+        --glow: rgba(129, 140, 248, 0.55);
+
+        --r-xl: 28px;
+        --r-lg: 20px;
+        --r-md: 14px;
+        --ease: cubic-bezier(0.22, 1, 0.36, 1);
+        --dur: 0.45s;
+
+        color-scheme: dark;
+      }
+
+      [data-theme="light"] {
+        --c1: #0891b2;
+        --c2: #6366f1;
+        --c3: #db2777;
+        --grad: linear-gradient(120deg, var(--c1), var(--c2) 52%, var(--c3));
+
+        --p1: 8, 145, 178;
+        --p2: 99, 102, 241;
+
+        --bg: #f4f6fc;
+        --bg-2: #eaeefb;
+        --text: #0f172a;
+        --muted: #5b6684;
+        --line: rgba(15, 23, 42, 0.1);
+        --line-strong: rgba(15, 23, 42, 0.22);
+        --edge: rgba(15, 23, 42, 0.16);
+        --card: rgba(255, 255, 255, 0.66);
+        --card-2: rgba(255, 255, 255, 0.92);
+        --input: rgba(255, 255, 255, 0.85);
+        --header: rgba(248, 250, 255, 0.72);
+        --shadow: 0 34px 80px -42px rgba(30, 41, 90, 0.4);
+        --glow: rgba(99, 102, 241, 0.42);
+
+        color-scheme: light;
+      }
+
+      /* ============================================================
+         BASE
+         ============================================================ */
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+        scroll-padding-top: 96px;
+        -webkit-text-size-adjust: 100%;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        background: var(--bg);
+        color: var(--text);
+        font-family: var(--font-sans);
+        font-size: 16px;
+        line-height: 1.7;
+        overflow-x: hidden;
+        -webkit-font-smoothing: antialiased;
+        text-rendering: optimizeLegibility;
+        transition:
+          background-color 0.6s var(--ease),
+          color 0.6s var(--ease);
+      }
+
+      ::selection {
+        background: rgba(129, 140, 248, 0.35);
+        color: var(--text);
+      }
+
+      h1,
+      h2,
+      h3 {
+        margin: 0;
+        line-height: 1.25;
+      }
+
+      a {
+        color: inherit;
+      }
+
+      button {
+        font: inherit;
+        color: inherit;
+      }
+
+      svg {
+        display: block;
+      }
+
+      :focus-visible {
+        outline: 2px solid var(--c2);
+        outline-offset: 3px;
+        border-radius: 6px;
+      }
+
+      ::-webkit-scrollbar {
+        width: 10px;
+        height: 10px;
+      }
+      ::-webkit-scrollbar-track {
+        background: transparent;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: linear-gradient(var(--c2), var(--c1));
+        border-radius: 99px;
+        border: 3px solid var(--bg);
+      }
+
+      /* ============================================================
+         BACKDROP
+         ============================================================ */
+      .bg {
+        position: fixed;
+        inset: 0;
+        z-index: 0;
+        overflow: hidden;
+        pointer-events: none;
+      }
+
+      .orb {
+        position: absolute;
+        border-radius: 50%;
+        filter: blur(90px);
+        opacity: 0.5;
+        will-change: transform;
+        transition: opacity 0.8s var(--ease);
+      }
+      [data-theme="light"] .orb {
+        opacity: 0.32;
+      }
+
+      .orb-a {
+        width: 44vw;
+        height: 44vw;
+        min-width: 380px;
+        min-height: 380px;
+        top: -14vw;
+        right: -10vw;
+        background: radial-gradient(
+          circle at 35% 35%,
+          var(--c2),
+          transparent 62%
+        );
+        animation: floatA 22s ease-in-out infinite;
+      }
+      .orb-b {
+        width: 40vw;
+        height: 40vw;
+        min-width: 340px;
+        min-height: 340px;
+        top: 26vh;
+        left: -14vw;
+        background: radial-gradient(
+          circle at 60% 40%,
+          var(--c1),
+          transparent 62%
+        );
+        animation: floatB 26s ease-in-out infinite;
+      }
+      .orb-c {
+        width: 36vw;
+        height: 36vw;
+        min-width: 300px;
+        min-height: 300px;
+        bottom: -16vw;
+        right: 22vw;
+        background: radial-gradient(
+          circle at 50% 50%,
+          var(--c3),
+          transparent 64%
+        );
+        animation: floatC 30s ease-in-out infinite;
+      }
+
+      .grid-layer {
+        position: absolute;
+        inset: 0;
+        background-image:
+          linear-gradient(var(--line) 1px, transparent 1px),
+          linear-gradient(90deg, var(--line) 1px, transparent 1px);
+        background-size: 76px 76px;
+        -webkit-mask-image: radial-gradient(
+          ellipse 78% 62% at 50% 4%,
+          #000 0%,
+          transparent 76%
+        );
+        mask-image: radial-gradient(
+          ellipse 78% 62% at 50% 4%,
+          #000 0%,
+          transparent 76%
+        );
+        opacity: 0.65;
+      }
+
+      /* soft fade of everything towards the screen edges */
+      .bg::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(
+          ellipse 132% 104% at 50% 44%,
+          transparent 46%,
+          var(--bg) 100%
+        );
+        opacity: 0.78;
+        pointer-events: none;
+      }
+
+      #particles {
+        position: fixed;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        z-index: 1;
+        pointer-events: none;
+      }
+
+      .scroll-progress {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 2px;
+        z-index: 90;
+        pointer-events: none;
+      }
+      .scroll-progress i {
+        display: block;
+        height: 100%;
+        width: 100%;
+        transform: scaleX(0);
+        transform-origin: right center;
+        background: var(--grad);
+        box-shadow: 0 0 14px var(--glow);
+        transition: transform 0.1s linear;
+      }
+
+      /* ============================================================
+         HEADER
+         ============================================================ */
+      header {
+        position: sticky;
+        top: 0;
+        z-index: 60;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        padding: 13px clamp(16px, 5vw, 46px);
+        background: var(--header);
+        border-bottom: 0;
+        backdrop-filter: blur(18px) saturate(160%);
+        -webkit-backdrop-filter: blur(18px) saturate(160%);
+        transition:
+          background-color 0.6s var(--ease),
+          box-shadow 0.4s var(--ease),
+          border-color 0.4s var(--ease);
+      }
+      header::after {
+        content: "";
+        position: absolute;
+        right: 0;
+        bottom: 0;
+        left: 0;
+        height: 1px;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          var(--line-strong) 18%,
+          var(--line-strong) 82%,
+          transparent
+        );
+        pointer-events: none;
+      }
+      header.scrolled {
+        box-shadow: 0 18px 44px -34px rgba(0, 0, 0, 0.9);
+      }
+
+      .logo {
+        display: inline-flex;
+        align-items: center;
+        gap: 11px;
+        text-decoration: none;
+        font-family: var(--font-display);
+        font-weight: 800;
+        font-size: 1.45rem;
+        letter-spacing: 0.2px;
+        line-height: 1;
+      }
+
+      .logo-mark {
+        position: relative;
+        display: grid;
+        place-items: center;
+        width: 40px;
+        height: 40px;
+        border-radius: 13px;
+        background: var(--grad);
+        color: #fff;
+        overflow: hidden;
+        box-shadow: 0 10px 26px -10px var(--glow);
+        transition: transform 0.5s var(--ease);
+      }
+      .logo-mark::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          110deg,
+          transparent 30%,
+          rgba(255, 255, 255, 0.5) 48%,
+          transparent 66%
+        );
+        transform: translateX(-140%);
+        animation: sheen 5.5s ease-in-out infinite;
+      }
+      .logo:hover .logo-mark {
+        transform: rotate(-7deg) scale(1.06);
+      }
+      .logo-mark svg {
+        width: 22px;
+        height: 22px;
+      }
+
+      .logo-text {
+        background: var(--grad);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+
+      .header-actions {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .socials {
+        display: flex;
+        gap: 8px;
+      }
+
+      .icon-btn {
+        display: grid;
+        place-items: center;
+        width: 40px;
+        height: 40px;
+        border-radius: 12px;
+        border: 1px solid var(--line);
+        background: var(--card);
+        color: var(--muted);
+        cursor: pointer;
+        text-decoration: none;
+        transition:
+          transform 0.35s var(--ease),
+          color 0.3s,
+          border-color 0.3s,
+          background-color 0.3s,
+          box-shadow 0.3s;
+      }
+      .icon-btn svg {
+        width: 18px;
+        height: 18px;
+      }
+      .icon-btn:hover {
+        transform: translateY(-2px);
+        color: var(--text);
+        border-color: var(--line-strong);
+        background: var(--card-2);
+        box-shadow: 0 12px 26px -16px rgba(0, 0, 0, 0.8);
+      }
+      .icon-btn.tg:hover {
+        color: #29a9eb;
+        border-color: #29a9eb55;
+      }
+      .icon-btn.dc:hover {
+        color: #5865f2;
+        border-color: #5865f255;
+      }
+
+      .theme-toggle {
+        position: relative;
+        width: 44px;
+        height: 44px;
+        border-radius: 13px;
+        border: 1px solid var(--line);
+        background: var(--card);
+        cursor: pointer;
+        overflow: hidden;
+        transition:
+          border-color 0.3s,
+          background-color 0.3s,
+          transform 0.35s var(--ease);
+      }
+      .theme-toggle:hover {
+        border-color: var(--line-strong);
+        background: var(--card-2);
+        transform: translateY(-2px);
+      }
+      .theme-toggle span {
+        position: absolute;
+        inset: 0;
+        display: grid;
+        place-items: center;
+        transition:
+          transform 0.6s var(--ease),
+          opacity 0.4s ease;
+      }
+      .theme-toggle svg {
+        width: 19px;
+        height: 19px;
+      }
+      .tt-sun {
+        color: #f59e0b;
+      }
+      .tt-moon {
+        color: var(--c2);
+      }
+      [data-theme="dark"] .tt-sun {
+        opacity: 0;
+        transform: rotate(90deg) scale(0.35);
+      }
+      [data-theme="dark"] .tt-moon {
+        opacity: 1;
+        transform: none;
+      }
+      [data-theme="light"] .tt-sun {
+        opacity: 1;
+        transform: none;
+      }
+      [data-theme="light"] .tt-moon {
+        opacity: 0;
+        transform: rotate(-90deg) scale(0.35);
+      }
+
+      /* ============================================================
+         HERO
+         ============================================================ */
+      main {
+        position: relative;
+        z-index: 2;
+      }
+
+      .hero {
+        position: relative;
+        max-width: 1080px;
+        margin: 0 auto;
+        padding: clamp(46px, 8vw, 104px) clamp(18px, 5vw, 40px)
+          clamp(24px, 4vw, 46px);
+        text-align: center;
+        --mx: 50%;
+        --my: 24%;
+      }
+      .hero::before {
+        content: "";
+        position: absolute;
+        inset: -12% 0 0;
+        background: radial-gradient(
+          540px circle at var(--mx) var(--my),
+          rgba(129, 140, 248, 0.16),
+          transparent 62%
+        );
+        pointer-events: none;
+        transition: opacity 0.4s;
+      }
+      [data-theme="light"] .hero::before {
+        background: radial-gradient(
+          540px circle at var(--mx) var(--my),
+          rgba(99, 102, 241, 0.12),
+          transparent 62%
+        );
+      }
+
+      .eyebrow {
+        position: relative;
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
+        padding: 8px 16px;
+        border-radius: 999px;
+        border: 1px solid var(--line);
+        background: var(--card);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        font-size: 0.82rem;
+        color: var(--muted);
+        letter-spacing: 0.2px;
+      }
+      .eyebrow .dot {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: var(--c1);
+        animation: pulse 2.4s ease-out infinite;
+      }
+
+      .title {
+        position: relative;
+        margin: 20px 0 10px;
+        font-family: var(--font-display);
+        font-weight: 800;
+        font-size: clamp(3.6rem, 11.5vw, 7.8rem);
+        line-height: 0.98;
+        letter-spacing: -0.02em;
+        background: var(--grad);
+        background-size: 220% 100%;
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+        animation: shift 9s ease-in-out infinite;
+        filter: drop-shadow(0 12px 42px rgba(129, 140, 248, 0.32));
+      }
+
+      .lead {
+        max-width: 44ch;
+        margin: 0 auto;
+        color: var(--muted);
+        font-size: clamp(0.98rem, 2.2vw, 1.12rem);
+        line-height: 2;
+      }
+
+      .hero-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        justify-content: center;
+        margin-top: 34px;
+      }
+
+      /* ============================================================
+         BUTTONS
+         ============================================================ */
+      .btn {
+        position: relative;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 9px;
+        padding: 14px 26px;
+        border-radius: 15px;
+        border: 1px solid transparent;
+        font: inherit;
+        font-weight: 700;
+        font-size: 0.95rem;
+        text-decoration: none;
+        cursor: pointer;
+        overflow: hidden;
+        transition:
+          transform 0.35s var(--ease),
+          box-shadow 0.35s,
+          background-color 0.35s,
+          background-position 0.6s,
+          border-color 0.35s;
+      }
+      .btn svg {
+        width: 18px;
+        height: 18px;
+        flex: none;
+      }
+      .btn:active {
+        transform: scale(0.97);
+      }
+
+      .btn-primary {
+        color: #fff;
+        background-image: var(--grad);
+        background-size: 180% 100%;
+        box-shadow: 0 18px 44px -20px var(--glow);
+      }
+      .btn-primary:hover {
+        transform: translateY(-2px);
+        background-position: 100% 0;
+        box-shadow: 0 26px 54px -20px var(--glow);
+      }
+      .btn-primary::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          110deg,
+          transparent 25%,
+          rgba(255, 255, 255, 0.38) 48%,
+          transparent 72%
+        );
+        transform: translateX(-130%);
+        transition: transform 0.85s var(--ease);
+        pointer-events: none;
+      }
+      .btn-primary:hover::after {
+        transform: translateX(130%);
+      }
+
+      .btn-ghost {
+        background: var(--card);
+        border-color: var(--line);
+        color: var(--text);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+      }
+      .btn-ghost:hover {
+        transform: translateY(-2px);
+        background: var(--card-2);
+        border-color: var(--line-strong);
+      }
+
+      /* activity meter */
+      .fizz {
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        margin-top: 34px;
+        padding: 11px 18px;
+        border-radius: 999px;
+        border: 1px solid var(--line);
+        background: var(--card);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        font-size: 0.84rem;
+        color: var(--muted);
+      }
+      .fizz b {
+        color: var(--text);
+        font-weight: 700;
+        font-variant-numeric: tabular-nums;
+      }
+      .fizz-track {
+        position: relative;
+        width: clamp(96px, 22vw, 160px);
+        height: 6px;
+        border-radius: 99px;
+        background: rgba(148, 163, 184, 0.2);
+        overflow: hidden;
+      }
+      .fizz-fill {
+        display: block;
+        height: 100%;
+        width: 0;
+        border-radius: 99px;
+        background: linear-gradient(
+          90deg,
+          #ff3b6b,
+          #ff9f1c,
+          #ffe14d,
+          #3ce87c,
+          #22d3ee,
+          #6a7cff,
+          #c65cff,
+          #ff3b6b
+        );
+        background-size: 300% 100%;
+        animation: rgbFlow 4.5s linear infinite;
+        box-shadow:
+          0 0 14px rgba(120, 200, 255, 0.5),
+          0 0 26px rgba(198, 92, 255, 0.28);
+        transition: width 1.6s var(--ease) 0.15s;
+        position: relative;
+      }
+      .fizz-fill::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        border-radius: inherit;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          rgba(255, 255, 255, 0.55),
+          transparent
+        );
+        mix-blend-mode: screen;
+        animation: shimmer 2.4s linear infinite;
+      }
+
+      /* ============================================================
+         TABS
+         ============================================================ */
+      .tabs-section {
+        position: relative;
+        max-width: 1040px;
+        margin: 0 auto;
+        padding: 4px clamp(16px, 5vw, 36px) clamp(64px, 9vw, 116px);
+      }
+
+      .tabs-nav {
+        position: relative;
+        display: flex;
+        gap: 2px;
+        width: max-content;
+        max-width: 100%;
+        margin: 0 auto 24px;
+        padding: 6px;
+        border-radius: 18px;
+        border: 1px solid var(--line);
+        background: var(--card);
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+        box-shadow: 0 22px 52px -34px rgba(0, 0, 0, 0.8);
+        overflow-x: auto;
+        overflow-y: hidden;
+        scrollbar-width: none;
+      }
+      .tabs-nav::-webkit-scrollbar {
+        display: none;
+      }
+
+      .tab-indicator {
+        position: absolute;
+        top: 6px;
+        bottom: 6px;
+        left: 0;
+        width: 0;
+        border-radius: 13px;
+        background: var(--grad);
+        box-shadow: 0 14px 30px -16px var(--glow);
+        transition:
+          transform 0.5s var(--ease),
+          width 0.5s var(--ease);
+        pointer-events: none;
+      }
+
+      .tab-btn {
+        position: relative;
+        z-index: 1;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 11px 18px;
+        border: 0;
+        border-radius: 13px;
+        background: transparent;
+        font: inherit;
+        font-weight: 600;
+        font-size: 0.9rem;
+        color: var(--muted);
+        white-space: nowrap;
+        cursor: pointer;
+        transition: color 0.3s ease;
+      }
+      .tab-btn svg {
+        width: 17px;
+        height: 17px;
+      }
+      .tab-btn:hover {
+        color: var(--text);
+      }
+      .tab-btn[aria-selected="true"] {
+        color: #fff;
+      }
+
+      .tab-panel {
+        display: none;
+      }
+      .tab-panel.active {
+        display: block;
+        animation: panelIn 0.5s var(--ease) both;
+      }
+
+      /* ============================================================
+         CARD / FORMS
+         ============================================================ */
+      .card {
+        position: relative;
+        padding: clamp(20px, 4.2vw, 38px);
+        border-radius: var(--r-xl);
+        border: 1px solid transparent;
+        background:
+          linear-gradient(168deg, var(--card-2), var(--card) 58%) padding-box,
+          linear-gradient(
+              90deg,
+              transparent 0%,
+              var(--edge) 15%,
+              var(--edge) 85%,
+              transparent 100%
+            )
+            border-box;
+        backdrop-filter: blur(22px) saturate(140%);
+        -webkit-backdrop-filter: blur(22px) saturate(140%);
+        box-shadow: var(--shadow);
+        overflow: hidden;
+      }
+
+      .card h2 {
+        font-family: var(--font-display);
+        font-weight: 700;
+        font-size: clamp(1.3rem, 3vw, 1.62rem);
+        letter-spacing: -0.01em;
+        margin-bottom: 6px;
+      }
+
+      .sub {
+        margin: 0 0 26px;
+        color: var(--muted);
+        font-size: 0.92rem;
+        line-height: 1.95;
+      }
+
+      /* ticket type picker */
+      .ticket-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+      }
+
+      .ticket-type {
+        position: relative;
+        display: grid;
+        grid-template-columns: 38px 1fr;
+        gap: 12px;
+        align-items: center;
+        padding: 15px 16px;
+        text-align: right;
+        border-radius: 16px;
+        border: 1px solid var(--line);
+        background: var(--card);
+        color: var(--text);
+        cursor: pointer;
+        transition:
+          transform 0.35s var(--ease),
+          border-color 0.3s,
+          background-color 0.3s,
+          box-shadow 0.35s;
+      }
+      .ticket-type:hover {
+        transform: translateY(-3px);
+        border-color: var(--line-strong);
+        background: var(--card-2);
+      }
+      .ticket-type.active {
+        border-color: transparent;
+        box-shadow:
+          0 0 0 1.5px var(--c2),
+          0 20px 42px -24px var(--glow);
+      }
+
+      .tt-ic {
+        display: grid;
+        place-items: center;
+        width: 38px;
+        height: 38px;
+        border-radius: 11px;
+        background: rgba(129, 140, 248, 0.14);
+        color: var(--c2);
+      }
+      .tt-ic svg {
+        width: 19px;
+        height: 19px;
+      }
+
+      .tt-title {
+        display: block;
+        font-weight: 700;
+        font-size: 0.95rem;
+      }
+      .tt-desc {
+        display: block;
+        margin-top: 3px;
+        font-size: 0.78rem;
+        color: var(--muted);
+        line-height: 1.6;
+      }
+
+      .tt-check {
+        position: absolute;
+        top: 11px;
+        inset-inline-end: 11px;
+        display: grid;
+        place-items: center;
+        width: 20px;
+        height: 20px;
+        border-radius: 50%;
+        background: var(--grad);
+        color: #fff;
+        opacity: 0;
+        transform: scale(0.4);
+        transition:
+          opacity 0.3s,
+          transform 0.35s var(--ease);
+      }
+      .tt-check svg {
+        width: 12px;
+        height: 12px;
+        stroke-width: 3;
+      }
+      .ticket-type.active .tt-check {
+        opacity: 1;
+        transform: scale(1);
+      }
+
+      .ticket-hint {
+        margin: 16px 0 0;
+        padding: 12px;
+        text-align: center;
+        font-size: 0.84rem;
+        color: var(--muted);
+        border-radius: 12px;
+        border: 1px dashed var(--line-strong);
+        transition: opacity 0.3s;
+      }
+
+      #ticket-form {
+        display: none;
+        margin-top: 18px;
+      }
+      #ticket-form.open {
+        display: block;
+        animation: panelIn 0.45s var(--ease) both;
+      }
+
+      .ticket-section {
+        display: none;
+      }
+      .ticket-section.active {
+        display: block;
+        animation: panelIn 0.4s var(--ease) both;
+      }
+
+      .ticket-section-title {
+        margin: 0 0 14px;
+        padding-inline-start: 10px;
+        border-inline-start: 2px solid var(--c2);
+        font-size: 0.86rem;
+        font-weight: 700;
+        color: var(--c2);
+      }
+
+      .form-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+      }
+      .field {
+        display: grid;
+        gap: 7px;
+      }
+      .field.full {
+        grid-column: 1 / -1;
+      }
+
+      label {
+        font-size: 0.79rem;
+        font-weight: 600;
+        color: var(--muted);
+      }
+
+      input,
+      select,
+      textarea {
+        width: 100%;
+        padding: 12px 14px;
+        border-radius: 12px;
+        border: 1px solid var(--line);
+        background: var(--input);
+        color: var(--text);
+        font: inherit;
+        font-size: 0.92rem;
+        outline: none;
+        transition:
+          border-color 0.3s,
+          box-shadow 0.3s,
+          background-color 0.3s;
+      }
+      input::placeholder,
+      textarea::placeholder {
+        color: var(--muted);
+        opacity: 0.72;
+      }
+      input:hover,
+      select:hover,
+      textarea:hover {
+        border-color: var(--line-strong);
+      }
+      input:focus,
+      select:focus,
+      textarea:focus {
+        border-color: var(--c2);
+        background: var(--card-2);
+        box-shadow: 0 0 0 4px rgba(129, 140, 248, 0.16);
+      }
+      textarea {
+        min-height: 104px;
+        line-height: 1.85;
+        resize: vertical;
+      }
+      select {
+        appearance: none;
+        -webkit-appearance: none;
+        padding-left: 40px;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2394a3b8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+        background-repeat: no-repeat;
+        background-position: left 14px center;
+        background-size: 16px;
+        cursor: pointer;
+      }
+      select option {
+        background: var(--bg);
+        color: var(--text);
+      }
+
+      .submit-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 22px;
+      }
+
+      /* ============================================================
+         ADDRESS
+         ============================================================ */
+      .addr-list {
+        display: grid;
+        gap: 10px;
+      }
+
+      .addr {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        flex-wrap: wrap;
+        padding: 14px 18px;
+        border-radius: 15px;
+        border: 1px solid var(--line);
+        background: var(--card);
+        transition:
+          border-color 0.3s,
+          background-color 0.3s,
+          transform 0.3s var(--ease);
+      }
+      .addr:hover {
+        border-color: var(--line-strong);
+        background: var(--card-2);
+      }
+
+      .addr .label {
+        min-width: 74px;
+        font-size: 0.79rem;
+        color: var(--muted);
+      }
+      .addr .value {
+        font-weight: 700;
+        font-size: 0.98rem;
+        letter-spacing: 0.3px;
+        direction: ltr;
+        unicode-bidi: isolate;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .copy {
+        margin-inline-start: auto;
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        padding: 8px 14px;
+        border-radius: 11px;
+        border: 1px solid var(--line);
+        background: var(--card-2);
+        color: var(--text);
+        font-size: 0.79rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition:
+          border-color 0.3s,
+          color 0.3s,
+          background 0.35s,
+          transform 0.3s var(--ease);
+      }
+      .copy svg {
+        width: 15px;
+        height: 15px;
+      }
+      .copy:hover {
+        border-color: var(--c2);
+        transform: translateY(-1px);
+      }
+      .copy:active {
+        transform: scale(0.96);
+      }
+      .copy .ic {
+        display: grid;
+        place-items: center;
+      }
+      .copy .ic-check {
+        display: none;
+      }
+      .copy.done {
+        border-color: transparent;
+        background-image: linear-gradient(135deg, #10b981, #22d3ee);
+        color: #fff;
+      }
+      .copy.done .ic-copy {
+        display: none;
+      }
+      .copy.done .ic-check {
+        display: grid;
+      }
+
+      /* ============================================================
+         MEMBERS
+         ============================================================ */
+      .members {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+      }
+
+      .member {
+        display: flex;
+        align-items: center;
+        gap: 13px;
+        padding: 15px 16px;
+        border-radius: 17px;
+        border: 1px solid var(--line);
+        background: var(--card);
+        transition:
+          transform 0.35s var(--ease),
+          border-color 0.3s,
+          background-color 0.3s,
+          box-shadow 0.35s;
+      }
+      .member:hover {
+        transform: translateY(-3px);
+        border-color: var(--line-strong);
+        background: var(--card-2);
+        box-shadow: 0 22px 46px -30px rgba(0, 0, 0, 0.85);
+      }
+
+      .avatar {
+        flex: none;
+        display: grid;
+        place-items: center;
+        width: 46px;
+        height: 46px;
+        border-radius: 14px;
+        background: var(--grad);
+        color: #fff;
+        font-family: var(--font-display);
+        font-weight: 800;
+        font-size: 1.15rem;
+        box-shadow: 0 12px 26px -14px var(--glow);
+      }
+
+      .m-info {
+        min-width: 0;
+      }
+      .m-name {
+        font-weight: 700;
+        font-size: 0.95rem;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .m-role {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        margin-top: 2px;
+        font-size: 0.78rem;
+        color: var(--muted);
+      }
+      .m-role::before {
+        content: "";
+        width: 5px;
+        height: 5px;
+        border-radius: 50%;
+        background: var(--c1);
+        flex: none;
+      }
+
+      .m-links {
+        margin-inline-start: auto;
+        display: flex;
+        gap: 7px;
+      }
+      .m-link {
+        display: grid;
+        place-items: center;
+        width: 34px;
+        height: 34px;
+        border-radius: 10px;
+        border: 1px solid var(--line);
+        color: var(--muted);
+        transition:
+          color 0.3s,
+          border-color 0.3s,
+          background-color 0.3s,
+          transform 0.3s var(--ease);
+      }
+      .m-link svg {
+        width: 16px;
+        height: 16px;
+      }
+      .m-link:hover {
+        transform: translateY(-2px);
+        color: var(--text);
+        border-color: var(--line-strong);
+        background: var(--card-2);
+      }
+
+      /* ============================================================
+         FOOTER / TOAST
+         ============================================================ */
+      footer {
+        position: relative;
+        z-index: 2;
+        padding: 34px 20px 44px;
+        text-align: center;
+        font-size: 0.82rem;
+        color: var(--muted);
+        border-top: 0;
+      }
+      footer::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        right: 0;
+        left: 0;
+        height: 1px;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          var(--line-strong) 20%,
+          var(--line-strong) 80%,
+          transparent
+        );
+        pointer-events: none;
+      }
+      footer b {
+        background: var(--grad);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+        font-family: var(--font-display);
+        font-weight: 700;
+      }
+
+      .toast {
+        position: fixed;
+        left: 50%;
+        bottom: 28px;
+        z-index: 120;
+        display: flex;
+        align-items: center;
+        gap: 11px;
+        max-width: min(92vw, 420px);
+        padding: 13px 20px;
+        border-radius: 16px;
+        border: 1px solid var(--line-strong);
+        background: var(--card-2);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        box-shadow: 0 26px 64px -26px rgba(0, 0, 0, 0.85);
+        font-size: 0.88rem;
+        font-weight: 600;
+        opacity: 0;
+        transform: translate(-50%, 26px);
+        pointer-events: none;
+        transition:
+          opacity 0.35s ease,
+          transform 0.45s var(--ease);
+      }
+      .toast.show {
+        opacity: 1;
+        transform: translate(-50%, 0);
+      }
+      .toast .ticon {
+        flex: none;
+        display: grid;
+        place-items: center;
+        width: 26px;
+        height: 26px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, #10b981, #22d3ee);
+        color: #fff;
+      }
+      .toast .ticon svg {
+        width: 15px;
+        height: 15px;
+        stroke-width: 3;
+      }
+      .toast.error .ticon {
+        background: linear-gradient(135deg, #f43f5e, #f59e0b);
+      }
+
+      /* ============================================================
+         REVEAL / KEYFRAMES
+         ============================================================ */
+      [data-reveal] {
+        opacity: 0;
+        transform: translateY(26px);
+        transition:
+          opacity 0.85s var(--ease),
+          transform 0.85s var(--ease);
+        transition-delay: var(--d, 0ms);
+      }
+      [data-reveal].in {
+        opacity: 1;
+        transform: none;
+      }
+
+      @keyframes panelIn {
+        from {
+          opacity: 0;
+          transform: translateY(14px);
+        }
+        to {
+          opacity: 1;
+          transform: none;
+        }
+      }
+      @keyframes shift {
+        0%,
+        100% {
+          background-position: 0% 50%;
+        }
+        50% {
+          background-position: 100% 50%;
+        }
+      }
+      @keyframes pulse {
+        0% {
+          box-shadow: 0 0 0 0 rgba(34, 211, 238, 0.55);
+        }
+        70% {
+          box-shadow: 0 0 0 9px rgba(34, 211, 238, 0);
+        }
+        100% {
+          box-shadow: 0 0 0 0 rgba(34, 211, 238, 0);
+        }
+      }
+      @keyframes shimmer {
+        from {
+          transform: translateX(-100%);
+        }
+        to {
+          transform: translateX(100%);
+        }
+      }
+      @keyframes rgbFlow {
+        from {
+          background-position: 0% 50%;
+        }
+        to {
+          background-position: 300% 50%;
+        }
+      }
+      @keyframes sheen {
+        0%,
+        55% {
+          transform: translateX(-140%);
+        }
+        100% {
+          transform: translateX(140%);
+        }
+      }
+      @keyframes floatA {
+        0%,
+        100% {
+          transform: translate3d(0, 0, 0) scale(1);
+        }
+        50% {
+          transform: translate3d(-4vw, 4vh, 0) scale(1.08);
+        }
+      }
+      @keyframes floatB {
+        0%,
+        100% {
+          transform: translate3d(0, 0, 0) scale(1);
+        }
+        50% {
+          transform: translate3d(5vw, -3vh, 0) scale(1.1);
+        }
+      }
+      @keyframes floatC {
+        0%,
+        100% {
+          transform: translate3d(0, 0, 0) scale(1);
+        }
+        50% {
+          transform: translate3d(-3vw, -5vh, 0) scale(1.06);
+        }
+      }
+
+      /* ============================================================
+         ADMIN PANEL
+         ============================================================ */
+      .admin {
+        position: fixed;
+        inset: 0;
+        z-index: 200;
+        display: grid;
+        place-items: center;
+        padding: clamp(8px, 2vw, 26px);
+        background: rgba(4, 6, 14, 0.55);
+        backdrop-filter: blur(16px) saturate(120%);
+        -webkit-backdrop-filter: blur(16px) saturate(120%);
+        opacity: 0;
+        visibility: hidden;
+        transition:
+          opacity 0.35s var(--ease),
+          visibility 0.35s;
+      }
+      [data-theme="light"] .admin {
+        background: rgba(228, 233, 247, 0.62);
+      }
+      .admin.open {
+        opacity: 1;
+        visibility: visible;
+      }
+      .admin [hidden] {
+        display: none !important;
+      }
+
+      .admin-shell {
+        display: flex;
+        flex-direction: column;
+        width: min(1060px, 100%);
+        max-height: min(92dvh, 920px);
+        border-radius: 24px;
+        border: 1px solid var(--edge);
+        background: linear-gradient(170deg, var(--card-2), var(--card) 70%);
+        backdrop-filter: blur(24px) saturate(140%);
+        -webkit-backdrop-filter: blur(24px) saturate(140%);
+        box-shadow: 0 40px 110px -40px rgba(0, 0, 0, 0.95);
+        overflow: hidden;
+        transform: translateY(22px) scale(0.985);
+        transition: transform 0.5s var(--ease);
+      }
+      .admin.open .admin-shell {
+        transform: none;
+      }
+
+      .admin-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
+        padding: 15px 20px;
+        border-bottom: 1px solid var(--line);
+      }
+      .admin-brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        min-width: 0;
+      }
+      .admin-lock {
+        display: grid;
+        place-items: center;
+        width: 42px;
+        height: 42px;
+        border-radius: 13px;
+        background: var(--grad);
+        color: #fff;
+        box-shadow: 0 12px 26px -14px var(--glow);
+        flex: none;
+      }
+      .admin-lock svg {
+        width: 20px;
+        height: 20px;
+      }
+      .admin-title {
+        font-family: var(--font-display);
+        font-weight: 700;
+        font-size: 1.12rem;
+        line-height: 1.35;
+      }
+      .admin-sub {
+        font-size: 0.75rem;
+        color: var(--muted);
+      }
+      .admin-actions {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+      .a-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 9px 13px;
+        border-radius: 11px;
+        border: 1px solid var(--line);
+        background: var(--card);
+        color: var(--text);
+        font: inherit;
+        font-size: 0.78rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition:
+          border-color 0.3s,
+          background-color 0.3s,
+          transform 0.3s var(--ease);
+      }
+      .a-btn:hover {
+        border-color: var(--line-strong);
+        background: var(--card-2);
+        transform: translateY(-1px);
+      }
+      .a-btn svg {
+        width: 15px;
+        height: 15px;
+      }
+      .a-close {
+        padding: 9px;
+      }
+
+      .admin-login {
+        display: grid;
+        place-items: center;
+        padding: 44px 24px 52px;
+      }
+      .admin-login form {
+        width: min(360px, 100%);
+        display: grid;
+        gap: 12px;
+        text-align: center;
+      }
+      .admin-login p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 0.88rem;
+        line-height: 1.9;
+      }
+      .admin-login input {
+        text-align: center;
+        letter-spacing: 3px;
+        padding: 13px;
+      }
+      .admin-err {
+        min-height: 20px;
+        font-size: 0.8rem;
+        color: #fb7185;
+      }
+
+      .admin-body {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+        min-height: 0;
+        padding: 16px 20px 20px;
+      }
+      .admin-stats {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 10px;
+      }
+      .a-stat {
+        padding: 11px 14px;
+        border-radius: 14px;
+        border: 1px solid var(--line);
+        background: var(--card);
+      }
+      .a-stat span {
+        display: block;
+        font-size: 0.72rem;
+        color: var(--muted);
+      }
+      .a-stat b {
+        font-size: 1.3rem;
+        font-weight: 800;
+        font-variant-numeric: tabular-nums;
+      }
+      .a-stat.new b {
+        color: var(--c1);
+      }
+      .a-stat.done b {
+        color: #34d399;
+      }
+
+      .admin-tools {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 10px;
+      }
+      .a-filters {
+        display: flex;
+        gap: 4px;
+        padding: 4px;
+        border-radius: 12px;
+        border: 1px solid var(--line);
+        background: var(--card);
+      }
+      .a-filters button {
+        border: 0;
+        background: transparent;
+        color: var(--muted);
+        font: inherit;
+        font-size: 0.78rem;
+        font-weight: 600;
+        padding: 7px 12px;
+        border-radius: 9px;
+        cursor: pointer;
+        transition:
+          background-color 0.25s,
+          color 0.25s;
+      }
+      .a-filters button.active {
+        background: var(--card-2);
+        color: var(--text);
+      }
+      .admin-tools select,
+      .admin-tools input[type="search"] {
+        width: auto;
+        min-width: 148px;
+        padding: 9px 12px;
+        font-size: 0.8rem;
+        border-radius: 11px;
+      }
+      .admin-tools input[type="search"] {
+        flex: 1;
+        min-width: 170px;
+        padding-inline: 13px;
+      }
+
+      .admin-list {
+        flex: 1;
+        min-height: 0;
+        overflow: auto;
+        display: grid;
+        gap: 10px;
+        padding: 2px;
+        scrollbar-width: thin;
+      }
+      .a-empty {
+        padding: 42px 20px;
+        text-align: center;
+        color: var(--muted);
+        font-size: 0.86rem;
+        border: 1px dashed var(--line-strong);
+        border-radius: 16px;
+      }
+
+      .t-item {
+        padding: 14px 16px;
+        border-radius: 16px;
+        border: 1px solid var(--line);
+        background: var(--card);
+        transition:
+          border-color 0.3s,
+          background-color 0.3s;
+      }
+      .t-item:hover {
+        border-color: var(--line-strong);
+        background: var(--card-2);
+      }
+      .t-top {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        flex-wrap: wrap;
+        margin-bottom: 10px;
+      }
+      .t-badge {
+        font-size: 0.72rem;
+        font-weight: 700;
+        padding: 4px 10px;
+        border-radius: 999px;
+        border: 1px solid transparent;
+      }
+      .t-management {
+        background: rgba(129, 140, 248, 0.16);
+        color: var(--c2);
+        border-color: rgba(129, 140, 248, 0.3);
+      }
+      .t-funrank {
+        background: rgba(244, 114, 182, 0.16);
+        color: var(--c3);
+        border-color: rgba(244, 114, 182, 0.3);
+      }
+      .t-unban {
+        background: rgba(251, 191, 36, 0.16);
+        color: #fbbf24;
+        border-color: rgba(251, 191, 36, 0.3);
+      }
+      .t-other {
+        background: rgba(148, 163, 184, 0.16);
+        color: var(--muted);
+        border-color: rgba(148, 163, 184, 0.3);
+      }
+      .t-verify {
+        background: rgba(52, 211, 153, 0.16);
+        color: #34d399;
+        border-color: rgba(52, 211, 153, 0.3);
+      }
+      .t-time {
+        font-size: 0.74rem;
+        color: var(--muted);
+      }
+      .t-status {
+        margin-inline-start: auto;
+        font-size: 0.72rem;
+        font-weight: 700;
+      }
+      .s-new {
+        color: var(--c1);
+      }
+      .s-read {
+        color: #fbbf24;
+      }
+      .s-done {
+        color: #34d399;
+      }
+      .t-acts {
+        display: flex;
+        gap: 6px;
+        flex-wrap: wrap;
+        width: 100%;
+        margin-top: 10px;
+      }
+      .t-acts button {
+        font: inherit;
+        font-size: 0.74rem;
+        font-weight: 600;
+        padding: 6px 11px;
+        border-radius: 9px;
+        border: 1px solid var(--line);
+        background: transparent;
+        color: var(--text);
+        cursor: pointer;
+        transition:
+          border-color 0.25s,
+          background-color 0.25s;
+      }
+      .t-acts button:hover {
+        border-color: var(--line-strong);
+        background: var(--card-2);
+      }
+      .t-acts .danger {
+        color: #fb7185;
+      }
+      .t-acts .danger:hover {
+        border-color: rgba(251, 113, 133, 0.5);
+        background: rgba(251, 113, 133, 0.1);
+      }
+      .t-fields {
+        display: grid;
+        gap: 6px;
+        margin: 0;
+      }
+      .t-fields > div {
+        display: grid;
+        grid-template-columns: 132px 1fr;
+        gap: 10px;
+        font-size: 0.82rem;
+        padding-bottom: 6px;
+        border-bottom: 1px dashed var(--line);
+      }
+      .t-fields > div:last-child {
+        border-bottom: 0;
+        padding-bottom: 0;
+      }
+      .t-fields dt {
+        color: var(--muted);
+      }
+      .t-fields dd {
+        margin: 0;
+        word-break: break-word;
+        line-height: 1.8;
+      }
+
+      .admin-link {
+        display: inline-block;
+        margin-inline-start: 10px;
+        padding: 4px 11px;
+        border-radius: 999px;
+        border: 1px solid var(--line);
+        font-size: 0.74rem;
+        color: var(--muted);
+        text-decoration: none;
+        transition:
+          color 0.25s,
+          border-color 0.25s;
+      }
+      .admin-link:hover {
+        color: var(--text);
+        border-color: var(--line-strong);
+      }
+
+      /* ============================================================
+         RESPONSIVE
+         ============================================================ */
+      @media (max-width: 760px) {
+        .ticket-grid,
+        .form-grid,
+        .members {
+          grid-template-columns: 1fr;
+        }
+        .tabs-nav {
+          width: 100%;
+          justify-content: flex-start;
+        }
+        .tab-btn {
+          padding: 10px 13px;
+          font-size: 0.85rem;
+        }
+        .tab-btn svg {
+          width: 15px;
+          height: 15px;
+        }
+        .addr .label {
+          min-width: 100%;
+        }
+        .addr .value {
+          margin-inline-end: auto;
+        }
+        .hero {
+          padding-top: 34px;
+        }
+      }
+
+      @media (max-width: 420px) {
+        .socials .icon-btn {
+          width: 36px;
+          height: 36px;
+        }
+        .btn {
+          padding: 13px 20px;
+        }
+      }
+
+      /* ============================================================
+         REDUCED MOTION
+         ============================================================ */
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+        *,
+        *::before,
+        *::after {
+          animation-duration: 0.001ms !important;
+          animation-iteration-count: 1 !important;
+          transition-duration: 0.001ms !important;
+        }
+        [data-reveal] {
+          opacity: 1;
+          transform: none;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- decorative backdrop -->
+    <div class="bg" aria-hidden="true">
+      <span class="orb orb-a"></span>
+      <span class="orb orb-b"></span>
+      <span class="orb orb-c"></span>
+      <div class="grid-layer"></div>
+    </div>
+    <canvas id="particles" aria-hidden="true"></canvas>
+    <div class="scroll-progress" aria-hidden="true">
+      <i id="progress-bar"></i>
+    </div>
+
+    <!-- ================= HEADER ================= -->
+    <header id="site-header">
+      <a class="logo" href="#top" aria-label="سیرک">
+        <span class="logo-mark" aria-hidden="true">
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.9"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M12 3 3.2 20h17.6L12 3Z" />
+            <path d="M12 3v17" />
+            <path d="M7.4 20 12 12l4.6 8" />
+          </svg>
+        </span>
+        <span class="logo-text">سیرک</span>
+      </a>
+
+      <div class="header-actions">
+        <nav class="socials" aria-label="شبکه‌های اجتماعی">
+          <a
+            class="icon-btn tg"
+            href="https://t.me/+Hjm5soDQTwI4MzFk"
+            target="_blank"
+            rel="noopener"
+            title="تلگرام"
+            aria-label="تلگرام"
+          >
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path
+                d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"
+              />
+            </svg>
+          </a>
+
+          <a
+            class="icon-btn dc"
+            href="https://discord.gg/x7sdQ4hgd"
+            target="_blank"
+            rel="noopener"
+            title="دیسکورد"
+            aria-label="دیسکورد"
+          >
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path
+                d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"
+              />
+            </svg>
+          </a>
+        </nav>
+
+        <button
+          class="theme-toggle"
+          id="theme-toggle"
+          type="button"
+          aria-label="تغییر تم"
+          title="تغییر تم"
+        >
+          <span class="tt-sun" aria-hidden="true">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <circle cx="12" cy="12" r="4" />
+              <path d="M12 2v2" />
+              <path d="M12 20v2" />
+              <path d="m4.93 4.93 1.41 1.41" />
+              <path d="m17.66 17.66 1.41 1.41" />
+              <path d="M2 12h2" />
+              <path d="M20 12h2" />
+              <path d="m6.34 17.66-1.41 1.41" />
+              <path d="m19.07 4.93-1.41 1.41" />
+            </svg>
+          </span>
+          <span class="tt-moon" aria-hidden="true">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path
+                d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"
+              />
+            </svg>
+          </span>
+        </button>
+      </div>
+    </header>
+
+    <!-- ================= MAIN ================= -->
+    <main id="top">
+      <section class="hero">
+        <span class="eyebrow" data-reveal>
+          <span class="dot" aria-hidden="true"></span>
+          تیم‌اسپیک ۳ · جامعه فعال
+        </span>
+
+        <h1 class="title" data-reveal style="--d: 70ms">سیرک</h1>
+
+        <p class="lead" data-reveal style="--d: 150ms">
+          سرور تیم‌اسپیک سیرک؛ جمعی گرم و رنک‌بندی فعال.
+        </p>
+
+        <div class="hero-actions" data-reveal style="--d: 230ms">
+          <button class="btn btn-primary" type="button" data-goto="address">
+            اتصال به سرور
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="m12 19-7-7 7-7" />
+              <path d="M19 12H5" />
+            </svg>
+          </button>
+
+          <button class="btn btn-ghost" type="button" data-goto="rank">
+            درخواست رنک
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path
+                d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"
+              />
+              <path d="M13 5v2" />
+              <path d="M13 17v2" />
+              <path d="M13 11v2" />
+            </svg>
+          </button>
+        </div>
+
+        <div class="fizz" data-reveal style="--d: 310ms">
+          <span>سطح فعالیت سرور</span>
+          <span class="fizz-track" aria-hidden="true">
+            <span class="fizz-fill" id="fizz-fill"></span>
+          </span>
+          <b>100%</b>
+        </div>
+      </section>
+
+      <!-- ================= TABS ================= -->
+      <section class="tabs-section" id="tabs" data-reveal style="--d: 120ms">
+        <div
+          class="tabs-nav"
+          id="tabs-nav"
+          role="tablist"
+          aria-label="بخش‌های سایت"
+        >
+          <span
+            class="tab-indicator"
+            id="tab-indicator"
+            aria-hidden="true"
+          ></span>
+
+          <button
+            class="tab-btn"
+            id="tab-rank"
+            type="button"
+            role="tab"
+            aria-selected="true"
+            aria-controls="panel-rank"
+            data-tab="rank"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path
+                d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"
+              />
+              <path d="M13 5v2" />
+              <path d="M13 17v2" />
+              <path d="M13 11v2" />
+            </svg>
+            تیکت جدید
+          </button>
+
+          <button
+            class="tab-btn"
+            id="tab-address"
+            type="button"
+            role="tab"
+            aria-selected="false"
+            aria-controls="panel-address"
+            data-tab="address"
+            tabindex="-1"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <rect width="20" height="8" x="2" y="2" rx="2" ry="2" />
+              <rect width="20" height="8" x="2" y="14" rx="2" ry="2" />
+              <line x1="6" x2="6.01" y1="6" y2="6" />
+              <line x1="6" x2="6.01" y1="18" y2="18" />
+            </svg>
+            آدرس سرور
+          </button>
+
+          <button
+            class="tab-btn"
+            id="tab-members"
+            type="button"
+            role="tab"
+            aria-selected="false"
+            aria-controls="panel-members"
+            data-tab="members"
+            tabindex="-1"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+              <path d="M16 3.128a4 4 0 0 1 0 7.744" />
+              <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+              <circle cx="9" cy="7" r="4" />
+            </svg>
+            ممبرها
+          </button>
+
+          <button
+            class="tab-btn"
+            id="tab-verify"
+            type="button"
+            role="tab"
+            aria-selected="false"
+            aria-controls="panel-verify"
+            data-tab="verify"
+            tabindex="-1"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path
+                d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"
+              />
+              <path d="m9 12 2 2 4-4" />
+            </svg>
+            وریفای
+          </button>
+        </div>
+
+        <!-- ---------- PANEL: TICKETS ---------- -->
+        <div
+          class="tab-panel active"
+          id="panel-rank"
+          role="tabpanel"
+          aria-labelledby="tab-rank"
+          data-panel="rank"
+        >
+          <div class="card">
+            <h2>ثبت تیکت جدید</h2>
+            <p class="sub">
+              اول نوع تیکتت رو انتخاب کن، بعد فرم مخصوص همون بخش برات باز می‌شه.
+            </p>
+
+            <div class="ticket-grid" id="ticket-types">
+              <button
+                type="button"
+                class="ticket-type"
+                data-type="management"
+                aria-pressed="false"
+              >
+                <span class="tt-ic" aria-hidden="true">
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+                    <path d="M16 3.128a4 4 0 0 1 0 7.744" />
+                    <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+                    <circle cx="9" cy="7" r="4" />
+                  </svg>
+                </span>
+                <span>
+                  <span class="tt-title">عضویت در تیم مدیریتی</span>
+                  <span class="tt-desc">درخواست برای گرفتن رنک مدیریتی</span>
+                </span>
+                <span class="tt-check" aria-hidden="true">
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path d="M20 6 9 17l-5-5" />
+                  </svg>
+                </span>
+              </button>
+
+              <button
+                type="button"
+                class="ticket-type"
+                data-type="funrank"
+                aria-pressed="false"
+              >
+                <span class="tt-ic" aria-hidden="true">
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path
+                      d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"
+                    />
+                    <path d="M20 2v4" />
+                    <path d="M22 4h-4" />
+                    <circle cx="4" cy="20" r="2" />
+                  </svg>
+                </span>
+                <span>
+                  <span class="tt-title">رنک فان</span>
+                  <span class="tt-desc">درخواست رنک‌های تفریحی و اختصاصی</span>
+                </span>
+                <span class="tt-check" aria-hidden="true">
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path d="M20 6 9 17l-5-5" />
+                  </svg>
+                </span>
+              </button>
+
+              <button
+                type="button"
+                class="ticket-type"
+                data-type="unban"
+                aria-pressed="false"
+              >
+                <span class="tt-ic" aria-hidden="true">
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <rect width="18" height="11" x="3" y="11" rx="2" ry="2" />
+                    <path d="M7 11V7a5 5 0 0 1 9.9-1" />
+                  </svg>
+                </span>
+                <span>
+                  <span class="tt-title">رفع بن</span>
+                  <span class="tt-desc">درخواست بررسی و رفع بن حساب</span>
+                </span>
+                <span class="tt-check" aria-hidden="true">
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path d="M20 6 9 17l-5-5" />
+                  </svg>
+                </span>
+              </button>
+
+              <button
+                type="button"
+                class="ticket-type"
+                data-type="other"
+                aria-pressed="false"
+              >
+                <span class="tt-ic" aria-hidden="true">
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path
+                      d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z"
+                    />
+                  </svg>
+                </span>
+                <span>
+                  <span class="tt-title">سایر موارد</span>
+                  <span class="tt-desc">گزارش تخلف، پیشنهاد، سوال و غیره</span>
+                </span>
+                <span class="tt-check" aria-hidden="true">
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path d="M20 6 9 17l-5-5" />
+                  </svg>
+                </span>
+              </button>
+            </div>
+
+            <p class="ticket-hint" id="ticket-hint">
+              برای شروع، یکی از نوع‌های تیکت بالا رو انتخاب کن.
+            </p>
+
+            <form id="ticket-form" novalidate>
+              <!-- management membership -->
+              <div class="ticket-section" data-section="management">
+                <div class="ticket-section-title">
+                  اطلاعات عضویت در تیم مدیریتی
+                </div>
+                <div class="form-grid">
+                  <div class="field">
+                    <label for="m-name">نام اصلی</label>
+                    <input
+                      id="m-name"
+                      type="text"
+                      placeholder="نام و نام خانوادگی"
+                    />
+                  </div>
+                  <div class="field">
+                    <label for="m-ts">نام داخل تیم‌اسپیک</label>
+                    <input id="m-ts" type="text" placeholder="مثلاً Ali_TS" />
+                  </div>
+                  <div class="field">
+                    <label for="m-dc">آیدی دیسکورد</label>
+                    <input id="m-dc" type="text" placeholder="username#0000" />
+                  </div>
+                  <div class="field">
+                    <label for="m-age">سن</label>
+                    <input id="m-age" type="number" placeholder="مثلاً ۱۸" />
+                  </div>
+                  <div class="field">
+                    <label for="m-rank">چه رنکی می‌خوای؟</label>
+                    <select id="m-rank">
+                      <option>فعال</option>
+                      <option>مدیر جزء</option>
+                      <option>مدیر کل</option>
+                      <option>مسئول ایونت</option>
+                    </select>
+                  </div>
+                  <div class="field">
+                    <label for="m-dur">مدت زمان حضور در سرور</label>
+                    <input id="m-dur" type="text" placeholder="مثلاً ۳ ماه" />
+                  </div>
+                  <div class="field full">
+                    <label for="m-desc">توضیحات و دلیل درخواست</label>
+                    <textarea
+                      id="m-desc"
+                      placeholder="چرا فکر می‌کنی لایق این رنک هستی؟"
+                    ></textarea>
+                  </div>
+                </div>
+              </div>
+
+              <!-- fun rank -->
+              <div class="ticket-section" data-section="funrank">
+                <div class="ticket-section-title">درخواست رنک فان</div>
+                <div class="form-grid">
+                  <div class="field">
+                    <label for="f-ts">نام داخل تیم‌اسپیک</label>
+                    <input id="f-ts" type="text" placeholder="مثلاً Ali_TS" />
+                  </div>
+                  <div class="field">
+                    <label for="f-rank">رنک فان مورد نظر</label>
+                    <input
+                      id="f-rank"
+                      type="text"
+                      placeholder="اسم یا موضوع رنک فان"
+                    />
+                  </div>
+                  <div class="field full">
+                    <label for="f-desc">توضیحات و دلیل درخواست</label>
+                    <textarea
+                      id="f-desc"
+                      placeholder="چرا این رنک فان رو می‌خوای؟"
+                    ></textarea>
+                  </div>
+                </div>
+              </div>
+
+              <!-- unban -->
+              <div class="ticket-section" data-section="unban">
+                <div class="ticket-section-title">درخواست رفع بن</div>
+                <div class="form-grid">
+                  <div class="field">
+                    <label for="u-ts">نام داخل تیم‌اسپیک</label>
+                    <input id="u-ts" type="text" placeholder="مثلاً Ali_TS" />
+                  </div>
+                  <div class="field">
+                    <label for="u-dc">آیدی دیسکورد</label>
+                    <input id="u-dc" type="text" placeholder="username#0000" />
+                  </div>
+                  <div class="field full">
+                    <label for="u-date">تاریخ تقریبی بن شدن</label>
+                    <input
+                      id="u-date"
+                      type="text"
+                      placeholder="مثلاً ۱۰ خرداد ۱۴۰۵"
+                    />
+                  </div>
+                  <div class="field full">
+                    <label for="u-why">دلیل بن (طبق اعلام مدیر)</label>
+                    <textarea
+                      id="u-why"
+                      placeholder="دلیلی که برات گفته شده"
+                    ></textarea>
+                  </div>
+                  <div class="field full">
+                    <label for="u-desc">توضیحات و دلیل درخواست رفع بن</label>
+                    <textarea
+                      id="u-desc"
+                      placeholder="چرا فکر می‌کنی باید بنت برداشته بشه؟"
+                    ></textarea>
+                  </div>
+                </div>
+              </div>
+
+              <!-- other -->
+              <div class="ticket-section" data-section="other">
+                <div class="ticket-section-title">سایر موارد</div>
+                <div class="form-grid">
+                  <div class="field full">
+                    <label for="o-title">عنوان تیکت</label>
+                    <input
+                      id="o-title"
+                      type="text"
+                      placeholder="موضوع درخواستت"
+                    />
+                  </div>
+                  <div class="field full">
+                    <label for="o-desc">توضیحات کامل</label>
+                    <textarea
+                      id="o-desc"
+                      placeholder="جزئیات درخواست یا مشکلت رو بنویس"
+                    ></textarea>
+                  </div>
+                </div>
+              </div>
+
+              <div class="submit-row">
+                <button class="btn btn-primary" type="submit">
+                  ثبت تیکت
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M10.03 15.76a3 3 0 0 0-1.8-1.8l-5.71-2.08a1 1 0 0 1 .1-1.8l17-7a1 1 0 0 1 1.3 1.3l-7 17a1 1 0 0 1-1.86-.04z"
+                    />
+                    <path d="M20.7 3.3 9.34 14.66" />
+                  </svg>
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <!-- ---------- PANEL: ADDRESS ---------- -->
+        <div
+          class="tab-panel"
+          id="panel-address"
+          role="tabpanel"
+          aria-labelledby="tab-address"
+          data-panel="address"
+        >
+          <div class="card">
+            <h2>اتصال به سرور</h2>
+            <p class="sub">
+              می‌تونی مستقیم با دکمه‌ی زیر وصل شی، یا آدرس رو کپی کنی و خودت تو
+              تیم‌اسپیک وارد کن.
+            </p>
+
+            <div class="submit-row" style="margin: 0 0 18px">
+              <a class="btn btn-primary" href="ts3server://sirk.ts70.ir">
+                اتصال مستقیم به سرور
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="m11 6 1.5-1.5a5 5 0 0 1 8.415 3.51A5 5 0 0 1 19.5 11.5L18 13"
+                  />
+                  <path
+                    d="m13 18-1.5 1.5a5 5 0 0 1-8.415-3.51A5 5 0 0 1 4.5 12.5L6 11"
+                  />
+                  <path d="m9 15 6-6" />
+                </svg>
+              </a>
+            </div>
+
+            <div class="addr-list">
+              <div class="addr">
+                <span class="label">آدرس سرور</span>
+                <span class="value" id="ip-val">sirk.ts70.ir</span>
+                <button
+                  class="copy"
+                  type="button"
+                  data-copy="sirk.ts70.ir"
+                  aria-label="کپی آدرس سرور"
+                >
+                  <span class="ic ic-copy" aria-hidden="true">
+                    <svg
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <rect width="14" height="14" x="8" y="8" rx="2" ry="2" />
+                      <path
+                        d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"
+                      />
+                    </svg>
+                  </span>
+                  <span class="ic ic-check" aria-hidden="true">
+                    <svg
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <path d="M20 6 9 17l-5-5" />
+                    </svg>
+                  </span>
+                  <span class="copy-label">کپی</span>
+                </button>
+              </div>
+
+              <div class="addr">
+                <span class="label">آی‌پی سرور</span>
+                <span class="value">5.57.37.100:11417</span>
+                <button
+                  class="copy"
+                  type="button"
+                  data-copy="5.57.37.100:11417"
+                  aria-label="کپی آی‌پی سرور"
+                >
+                  <span class="ic ic-copy" aria-hidden="true">
+                    <svg
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <rect width="14" height="14" x="8" y="8" rx="2" ry="2" />
+                      <path
+                        d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"
+                      />
+                    </svg>
+                  </span>
+                  <span class="ic ic-check" aria-hidden="true">
+                    <svg
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <path d="M20 6 9 17l-5-5" />
+                    </svg>
+                  </span>
+                  <span class="copy-label">کپی</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ---------- PANEL: MEMBERS ---------- -->
+        <div
+          class="tab-panel"
+          id="panel-members"
+          role="tabpanel"
+          aria-labelledby="tab-members"
+          data-panel="members"
+        >
+          <div class="card">
+            <h2>مدیران سرور</h2>
+            <p class="sub">لیست مدیران و سازنده‌های سیرک.</p>
+            <div class="members" id="member-list"></div>
+          </div>
+        </div>
+
+        <!-- ---------- PANEL: VERIFY ---------- -->
+        <div
+          class="tab-panel"
+          id="panel-verify"
+          role="tabpanel"
+          aria-labelledby="tab-verify"
+          data-panel="verify"
+        >
+          <div class="card">
+            <h2>وریفای</h2>
+            <p class="sub">فرم زیر رو پر کن تا برای وریفای بررسی بشی.</p>
+
+            <form id="verify-form" novalidate>
+              <div class="form-grid">
+                <div class="field">
+                  <label for="v-ts">نام داخل تیم‌اسپیک</label>
+                  <input id="v-ts" type="text" placeholder="مثلاً Ali_TS" />
+                </div>
+                <div class="field">
+                  <label for="v-dc">آیدی دیسکورد</label>
+                  <input id="v-dc" type="text" placeholder="username#0000" />
+                </div>
+                <div class="field full">
+                  <label for="v-desc">توضیحات (اختیاری)</label>
+                  <textarea
+                    id="v-desc"
+                    placeholder="اگه سوال یا توضیحی داری بنویس"
+                  ></textarea>
+                </div>
+              </div>
+              <div class="submit-row">
+                <button class="btn btn-primary" type="submit">
+                  ثبت تیکت وریفای
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76"
+                    />
+                    <path d="m16 9-5.5 5.5L8 12" />
+                  </svg>
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <b>سیرک</b> © ۱۴۰۵
+      <a class="admin-link" href="#admin" id="admin-open">پنل مدیریت</a>
+    </footer>
+
+    <!-- ================= ADMIN PANEL ================= -->
+    <div class="admin" id="admin" aria-hidden="true">
+      <div
+        class="admin-shell"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="admin-title"
+      >
+        <div class="admin-head">
+          <div class="admin-brand">
+            <span class="admin-lock" aria-hidden="true">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <rect width="18" height="11" x="3" y="11" rx="2" ry="2" />
+                <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+              </svg>
+            </span>
+            <div>
+              <div class="admin-title" id="admin-title">پنل مدیریت</div>
+              <div class="admin-sub">تیکت‌ها و درخواست‌های سیرک</div>
+            </div>
+          </div>
+
+          <div class="admin-actions">
+            <button class="a-btn" type="button" id="admin-refresh" hidden>
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8" />
+                <path d="M21 3v5h-5" />
+              </svg>
+              به‌روزرسانی
+            </button>
+            <button class="a-btn" type="button" id="admin-export" hidden>
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                <path d="m7 10 5 5 5-5" />
+                <path d="M12 15V3" />
+              </svg>
+              خروجی
+            </button>
+            <button class="a-btn" type="button" id="admin-logout" hidden>
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+                <path d="m16 17 5-5-5-5" />
+                <path d="M21 12H9" />
+              </svg>
+              خروج
+            </button>
+            <button
+              class="a-btn a-close"
+              type="button"
+              id="admin-close"
+              aria-label="بستن پنل"
+            >
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M18 6 6 18" />
+                <path d="m6 6 12 12" />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="admin-login" id="admin-login">
+          <form id="admin-form">
+            <p>برای دیدن تیکت‌ها، رمز مدیریت رو وارد کن.</p>
+            <input
+              type="password"
+              id="admin-pass"
+              placeholder="رمز مدیریت"
+              autocomplete="current-password"
+            />
+            <button class="btn btn-primary" type="submit">ورود</button>
+            <p class="admin-err" id="admin-err" role="alert"></p>
+          </form>
+        </div>
+
+        <div class="admin-body" id="admin-body" hidden>
+          <div class="admin-stats" id="admin-stats"></div>
+
+          <div class="admin-tools">
+            <div class="a-filters" id="admin-status-filters">
+              <button type="button" data-status="all" class="active">
+                همه
+              </button>
+              <button type="button" data-status="new">جدید</button>
+              <button type="button" data-status="read">خوانده‌شده</button>
+              <button type="button" data-status="done">انجام‌شده</button>
+            </div>
+            <select id="admin-type-filter" aria-label="فیلتر نوع تیکت">
+              <option value="all">همه‌ی نوع‌ها</option>
+              <option value="management">عضویت در تیم مدیریتی</option>
+              <option value="funrank">رنک فان</option>
+              <option value="unban">رفع بن</option>
+              <option value="other">سایر موارد</option>
+              <option value="verify">وریفای</option>
+            </select>
+            <input
+              type="search"
+              id="admin-search"
+              placeholder="جستجو در نام یا متن…"
+              aria-label="جستجو"
+            />
+          </div>
+
+          <div class="admin-list" id="admin-list"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- toast -->
+    <div class="toast" id="toast" role="status" aria-live="polite">
+      <span class="ticon" aria-hidden="true">
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="M20 6 9 17l-5-5" />
+        </svg>
+      </span>
+      <span id="toast-msg"></span>
+    </div>
+
+    <script>
+      (function () {
+        "use strict";
+
+        var $ = function (s, r) {
+          return (r || document).querySelector(s);
+        };
+        var $$ = function (s, r) {
+          return Array.prototype.slice.call(
+            (r || document).querySelectorAll(s),
+          );
+        };
+
+        var root = document.documentElement;
+        var reduceMotion = window.matchMedia(
+          "(prefers-reduced-motion: reduce)",
+        );
+        var finePointer = window.matchMedia("(pointer: fine)");
+        var ease = "cubic-bezier(.22,1,.36,1)";
+
+        /* ------------------------------------------------------------
+           THEME
+           ------------------------------------------------------------ */
+        var themeBtn = $("#theme-toggle");
+        var metaTheme = $("#meta-theme");
+        var THEME_COLORS = { dark: "#06070f", light: "#f4f6fc" };
+
+        function applyTheme(theme) {
+          root.setAttribute("data-theme", theme);
+          if (metaTheme) metaTheme.setAttribute("content", THEME_COLORS[theme]);
+          if (themeBtn) {
+            themeBtn.setAttribute(
+              "aria-label",
+              theme === "light"
+                ? "فعال‌سازی حالت تاریک"
+                : "فعال‌سازی حالت روشن",
+            );
+            themeBtn.setAttribute(
+              "title",
+              theme === "light" ? "حالت تاریک" : "حالت روشن",
+            );
+          }
+          try {
+            localStorage.setItem("sirq-theme", theme);
+          } catch (e) {}
+          if (window.__particles) window.__particles.refresh();
+        }
+
+        applyTheme(
+          root.getAttribute("data-theme") === "light" ? "light" : "dark",
+        );
+
+        if (themeBtn) {
+          themeBtn.addEventListener("click", function () {
+            var next =
+              root.getAttribute("data-theme") === "light" ? "dark" : "light";
+            applyTheme(next);
+          });
+        }
+
+        /* ------------------------------------------------------------
+           TOAST
+           ------------------------------------------------------------ */
+        var toastEl = $("#toast");
+        var toastMsg = $("#toast-msg");
+        var toastTimer = 0;
+
+        function toast(message, isError) {
+          if (!toastEl) return;
+          toastMsg.textContent = message;
+          toastEl.classList.toggle("error", !!isError);
+          toastEl.classList.add("show");
+          clearTimeout(toastTimer);
+          toastTimer = setTimeout(function () {
+            toastEl.classList.remove("show");
+          }, 3400);
+        }
+
+        /* ------------------------------------------------------------
+           COPY
+           ------------------------------------------------------------ */
+        function legacyCopy(text) {
+          var ta = document.createElement("textarea");
+          ta.value = text;
+          ta.setAttribute("readonly", "");
+          ta.style.position = "fixed";
+          ta.style.top = "-1000px";
+          ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.select();
+          var ok = false;
+          try {
+            ok = document.execCommand("copy");
+          } catch (e) {
+            ok = false;
+          }
+          document.body.removeChild(ta);
+          return ok;
+        }
+
+        function copyValue(text, btn) {
+          var done = function () {
+            btn.classList.add("done");
+            var label = btn.querySelector(".copy-label");
+            if (label) label.textContent = "کپی شد";
+            toast("کپی شد: " + text);
+            setTimeout(function () {
+              btn.classList.remove("done");
+              if (label) label.textContent = "کپی";
+            }, 1800);
+          };
+
+          if (navigator.clipboard && window.isSecureContext) {
+            navigator.clipboard.writeText(text).then(done, function () {
+              if (legacyCopy(text)) done();
+              else toast("کپی انجام نشد؛ دستی انتخاب کن.", true);
+            });
+          } else if (legacyCopy(text)) {
+            done();
+          } else {
+            toast("کپی انجام نشد؛ دستی انتخاب کن.", true);
+          }
+        }
+
+        $$(".copy").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            var row = btn.closest(".addr");
+            var shown = row ? row.querySelector(".value") : null;
+            var text = ((shown ? shown.textContent : "") || btn.getAttribute("data-copy") || "").trim();
+            copyValue(text, btn);
+          });
+        });
+
+        /* ------------------------------------------------------------
+           SETTINGS  (change these)
+           ------------------------------------------------------------ */
+        var SIRQ = {
+          /*
+           * اگر می‌خوای تیکت‌های همه‌ی کاربرا اینجا بیاد، یک دیتابیس رایگان
+           * Firebase Realtime بساز و آدرسش رو همین‌جا بذار. مثال:
+           * "https://sirq-1234-default-rtdb.firebaseio.com"
+           * خالی بذاری، تیکت‌ها فقط تو همین مرورگر ذخیره می‌شن.
+           */
+          dbUrl: "",
+          // رمز ورود پنل مدیریت — عوضش کن
+          adminPassword: "sirq1405",
+        };
+
+        var TYPE_LABEL = {
+          management: "عضویت در تیم مدیریتی",
+          funrank: "رنک فان",
+          unban: "رفع بن",
+          other: "سایر موارد",
+          verify: "وریفای",
+        };
+
+        /* ------------------------------------------------------------
+           TICKET STORE  (Firebase REST یا localStorage)
+           ------------------------------------------------------------ */
+        var TicketStore = (function () {
+          var KEY = "sirq-tickets-v1";
+          var base = (SIRQ.dbUrl || "").replace(/\/+$/, "");
+
+          function readLocal() {
+            try {
+              return JSON.parse(localStorage.getItem(KEY) || "[]");
+            } catch (e) {
+              return [];
+            }
+          }
+          function writeLocal(list) {
+            try {
+              localStorage.setItem(KEY, JSON.stringify(list.slice(-400)));
+            } catch (e) {}
+          }
+          function sortDesc(list) {
+            return list.sort(function (a, b) {
+              return (b.createdAt || 0) - (a.createdAt || 0);
+            });
+          }
+          function newId() {
+            return "L" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+          }
+
+          return {
+            online: !!base,
+            list: function () {
+              if (!base) return Promise.resolve(sortDesc(readLocal()));
+              return fetch(base + "/tickets.json")
+                .then(function (res) {
+                  if (!res.ok) throw new Error("read");
+                  return res.json();
+                })
+                .then(function (data) {
+                  if (!data) return [];
+                  return sortDesc(
+                    Object.keys(data).map(function (k) {
+                      var t = data[k];
+                      t.id = k;
+                      return t;
+                    }),
+                  );
+                });
+            },
+            add: function (ticket) {
+              if (!base) {
+                var list = readLocal();
+                ticket.id = newId();
+                list.push(ticket);
+                writeLocal(list);
+                return Promise.resolve(ticket);
+              }
+              return fetch(base + "/tickets.json", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(ticket),
+              }).then(function (res) {
+                if (!res.ok) throw new Error("write");
+                return res.json().then(function (out) {
+                  ticket.id = out && out.name;
+                  return ticket;
+                });
+              });
+            },
+            update: function (id, patch) {
+              if (!base) {
+                writeLocal(
+                  readLocal().map(function (t) {
+                    if (t.id === id) {
+                      for (var k in patch) t[k] = patch[k];
+                    }
+                    return t;
+                  }),
+                );
+                return Promise.resolve();
+              }
+              return fetch(
+                base + "/tickets/" + encodeURIComponent(id) + ".json",
+                {
+                  method: "PATCH",
+                  headers: { "Content-Type": "application/json" },
+                  body: JSON.stringify(patch),
+                },
+              ).then(function (res) {
+                if (!res.ok) throw new Error("update");
+              });
+            },
+            remove: function (id) {
+              if (!base) {
+                writeLocal(
+                  readLocal().filter(function (t) {
+                    return t.id !== id;
+                  }),
+                );
+                return Promise.resolve();
+              }
+              return fetch(
+                base + "/tickets/" + encodeURIComponent(id) + ".json",
+                { method: "DELETE" },
+              ).then(function (res) {
+                if (!res.ok) throw new Error("delete");
+              });
+            },
+          };
+        })();
+
+        function collectFields(root) {
+          var out = [];
+          $$("input, select, textarea", root).forEach(function (el) {
+            var labelEl = el.id
+              ? root.querySelector('label[for="' + el.id + '"]')
+              : null;
+            var key = labelEl ? labelEl.textContent.trim() : el.tagName;
+            var value = (el.value || "").trim();
+            if (value) out.push({ k: key, v: value });
+          });
+          return out;
+        }
+
+        function saveTicket(ticket) {
+          return TicketStore.add(ticket).catch(function () {
+            // اگر اینترنت/دیتابیس جواب نداد، حداقل تو همین مرورگر ذخیره بشه
+            try {
+              var list = JSON.parse(
+                localStorage.getItem("sirq-tickets-v1") || "[]",
+              );
+              ticket.id = "L" + Date.now().toString(36);
+              list.push(ticket);
+              localStorage.setItem(
+                "sirq-tickets-v1",
+                JSON.stringify(list.slice(-400)),
+              );
+            } catch (e) {}
+            return ticket;
+          });
+        }
+
+        /* ------------------------------------------------------------
+           SCROLL PROGRESS
+           ------------------------------------------------------------ */
+        var progressBar = $("#progress-bar");
+        var header = $("#site-header");
+        var ticking = false;
+
+        function onScroll() {
+          if (ticking) return;
+          ticking = true;
+          requestAnimationFrame(function () {
+            var doc = document.documentElement;
+            var max = doc.scrollHeight - doc.clientHeight;
+            var ratio = max > 0 ? doc.scrollTop / max : 0;
+            if (progressBar) {
+              progressBar.style.transform = "scaleX(" + ratio.toFixed(4) + ")";
+            }
+            if (header) header.classList.toggle("scrolled", doc.scrollTop > 8);
+            ticking = false;
+          });
+        }
+        window.addEventListener("scroll", onScroll, { passive: true });
+        onScroll();
+
+        /* ------------------------------------------------------------
+           REVEAL ON SCROLL
+           ------------------------------------------------------------ */
+        function revealAll() {
+          $$("[data-reveal]").forEach(function (el) {
+            el.classList.add("in");
+          });
+        }
+
+        if ("IntersectionObserver" in window && !reduceMotion.matches) {
+          var io = new IntersectionObserver(
+            function (entries) {
+              entries.forEach(function (entry) {
+                if (entry.isIntersecting) {
+                  entry.target.classList.add("in");
+                  io.unobserve(entry.target);
+                }
+              });
+            },
+            { threshold: 0.12, rootMargin: "0px 0px -50px 0px" },
+          );
+          $$("[data-reveal]").forEach(function (el) {
+            io.observe(el);
+          });
+        } else {
+          revealAll();
+        }
+
+        /* ------------------------------------------------------------
+           ACTIVITY METER
+           ------------------------------------------------------------ */
+        var fizzFill = $("#fizz-fill");
+        function fillMeter() {
+          if (fizzFill) fizzFill.style.width = "100%";
+        }
+        setTimeout(fillMeter, 350);
+
+        /* ------------------------------------------------------------
+           TABS
+           ------------------------------------------------------------ */
+        var tabsNav = $("#tabs-nav");
+        var indicator = $("#tab-indicator");
+        var tabBtns = $$(".tab-btn");
+        var panels = $$(".tab-panel");
+        var currentTab = "rank";
+
+        function placeIndicator(btn) {
+          if (!indicator || !tabsNav || !btn) return;
+          var navRect = tabsNav.getBoundingClientRect();
+          var btnRect = btn.getBoundingClientRect();
+          indicator.style.width = btnRect.width + "px";
+          indicator.style.transform =
+            "translateX(" + (btnRect.left - navRect.left) + "px)";
+        }
+
+        function openTab(name, scrollIntoView) {
+          currentTab = name;
+          var activeBtn = null;
+
+          tabBtns.forEach(function (btn) {
+            var on = btn.getAttribute("data-tab") === name;
+            btn.setAttribute("aria-selected", on ? "true" : "false");
+            btn.tabIndex = on ? 0 : -1;
+            if (on) activeBtn = btn;
+          });
+
+          panels.forEach(function (panel) {
+            panel.classList.toggle(
+              "active",
+              panel.getAttribute("data-panel") === name,
+            );
+          });
+
+          placeIndicator(activeBtn);
+
+          if (
+            activeBtn &&
+            tabsNav &&
+            tabsNav.scrollWidth > tabsNav.clientWidth
+          ) {
+            activeBtn.scrollIntoView({
+              behavior: reduceMotion.matches ? "auto" : "smooth",
+              block: "nearest",
+              inline: "center",
+            });
+          }
+
+          if (scrollIntoView) {
+            var tabs = $("#tabs");
+            if (tabs) {
+              tabs.scrollIntoView({
+                behavior: reduceMotion.matches ? "auto" : "smooth",
+                block: "start",
+              });
+            }
+          }
+        }
+
+        tabBtns.forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            openTab(btn.getAttribute("data-tab"));
+          });
+
+          btn.addEventListener("keydown", function (e) {
+            /* RTL: left arrow moves forward, right arrow moves back */
+            var i = tabBtns.indexOf(btn);
+            var next = null;
+            if (e.key === "ArrowLeft") next = tabBtns[(i + 1) % tabBtns.length];
+            if (e.key === "ArrowRight")
+              next = tabBtns[(i - 1 + tabBtns.length) % tabBtns.length];
+            if (e.key === "Home") next = tabBtns[0];
+            if (e.key === "End") next = tabBtns[tabBtns.length - 1];
+            if (next) {
+              e.preventDefault();
+              openTab(next.getAttribute("data-tab"));
+              next.focus();
+            }
+          });
+        });
+
+        placeIndicator($('.tab-btn[data-tab="rank"]'));
+
+        $$("[data-goto]").forEach(function (el) {
+          el.addEventListener("click", function () {
+            openTab(el.getAttribute("data-goto"), true);
+          });
+        });
+
+        var resizeTimer = 0;
+        window.addEventListener("resize", function () {
+          clearTimeout(resizeTimer);
+          resizeTimer = setTimeout(function () {
+            placeIndicator(
+              $('.tab-btn[aria-selected="true"]') ||
+                $('.tab-btn[data-tab="rank"]'),
+            );
+          }, 120);
+        });
+
+        if (document.fonts && document.fonts.ready) {
+          document.fonts.ready.then(function () {
+            placeIndicator(
+              $('.tab-btn[aria-selected="true"]') ||
+                $('.tab-btn[data-tab="rank"]'),
+            );
+          });
+        }
+
+        /* ------------------------------------------------------------
+           TICKET SYSTEM
+           ------------------------------------------------------------ */
+        var ticketForm = $("#ticket-form");
+        var ticketHint = $("#ticket-hint");
+        var ticketTypes = $$(".ticket-type");
+        var ticketSections = $$(".ticket-section");
+        var chosenType = null;
+
+        function syncRequired() {
+          ticketSections.forEach(function (section) {
+            var on = section.getAttribute("data-section") === chosenType;
+            $$("input, select, textarea", section).forEach(function (field) {
+              field.required = on && field.tagName !== "TEXTAREA";
+            });
+          });
+        }
+
+        function resetTicket() {
+          chosenType = null;
+          ticketTypes.forEach(function (b) {
+            b.classList.remove("active");
+            b.setAttribute("aria-pressed", "false");
+          });
+          ticketSections.forEach(function (s) {
+            s.classList.remove("active");
+          });
+          if (ticketForm) {
+            ticketForm.classList.remove("open");
+            ticketForm.reset();
+          }
+          if (ticketHint) ticketHint.style.display = "";
+          syncRequired();
+        }
+
+        ticketTypes.forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            chosenType = btn.getAttribute("data-type");
+            ticketTypes.forEach(function (b) {
+              var on = b === btn;
+              b.classList.toggle("active", on);
+              b.setAttribute("aria-pressed", on ? "true" : "false");
+            });
+            ticketSections.forEach(function (section) {
+              section.classList.toggle(
+                "active",
+                section.getAttribute("data-section") === chosenType,
+              );
+            });
+            if (ticketHint) ticketHint.style.display = "none";
+            if (ticketForm) ticketForm.classList.add("open");
+            syncRequired();
+          });
+        });
+
+        if (ticketForm) {
+          ticketForm.addEventListener("submit", function (e) {
+            e.preventDefault();
+            if (!ticketForm.checkValidity()) {
+              ticketForm.reportValidity();
+              return;
+            }
+            var section = ticketForm.querySelector(".ticket-section.active");
+            var ticket = {
+              type: chosenType || "other",
+              createdAt: Date.now(),
+              status: "new",
+              fields: section ? collectFields(section) : [],
+            };
+            saveTicket(ticket).then(function () {
+              toast("تیکت شما با موفقیت ثبت شد ✅ منتظر بررسی مدیرا باش.");
+              resetTicket();
+            });
+          });
+        }
+
+        /* ------------------------------------------------------------
+           VERIFY FORM
+           ------------------------------------------------------------ */
+        var verifyForm = $("#verify-form");
+        if (verifyForm) {
+          verifyForm.addEventListener("submit", function (e) {
+            e.preventDefault();
+            var ts = $("#v-ts");
+            var dc = $("#v-dc");
+            if (!ts.value.trim() || !dc.value.trim()) {
+              toast("نام تیم‌اسپیک و آیدی دیسکورد الزامیه.", true);
+              (!ts.value.trim() ? ts : dc).focus();
+              return;
+            }
+            saveTicket({
+              type: "verify",
+              createdAt: Date.now(),
+              status: "new",
+              fields: collectFields(verifyForm),
+            }).then(function () {
+              toast("درخواست وریفای شما ثبت شد ✅ منتظر بررسی مدیرا باش.");
+              verifyForm.reset();
+            });
+          });
+        }
+
+        /* ------------------------------------------------------------
+           MEMBERS
+           ------------------------------------------------------------ */
+        var BRAND = {
+          github:
+            '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>',
+          telegram:
+            '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>',
+        };
+
+        var MEMBERS = [
+          {
+            name: "Amir Pl",
+            role: "Owner",
+            github: "https://github.com/RixoMan",
+            telegram: "rixoman",
+          },
+          {
+            name: "Matin J",
+            role: "Co Owner",
+            github: "https://github.com/MMatinJ",
+            telegram: "luckylucifer10",
+          },
+        ];
+
+        var memberList = $("#member-list");
+        if (memberList) {
+          MEMBERS.forEach(function (m) {
+            var el = document.createElement("div");
+            el.className = "member";
+            el.innerHTML =
+              '<div class="avatar" aria-hidden="true">' +
+              m.name.charAt(0) +
+              "</div>" +
+              '<div class="m-info">' +
+              '<div class="m-name">' +
+              m.name +
+              "</div>" +
+              '<div class="m-role">' +
+              m.role +
+              "</div>" +
+              "</div>" +
+              '<div class="m-links">' +
+              '<a class="m-link" href="' +
+              m.github +
+              '" target="_blank" rel="noopener" title="گیت‌هاب" aria-label="گیت‌هاب ' +
+              m.name +
+              '">' +
+              BRAND.github +
+              "</a>" +
+              '<a class="m-link" href="https://t.me/' +
+              m.telegram +
+              '" target="_blank" rel="noopener" title="تلگرام" aria-label="تلگرام ' +
+              m.name +
+              '">' +
+              BRAND.telegram +
+              "</a>" +
+              "</div>";
+            memberList.appendChild(el);
+          });
+        }
+
+        /* ------------------------------------------------------------
+           HERO SPOTLIGHT
+           ------------------------------------------------------------ */
+        var hero = $(".hero");
+        if (hero && finePointer.matches && !reduceMotion.matches) {
+          hero.addEventListener("pointermove", function (e) {
+            var r = hero.getBoundingClientRect();
+            hero.style.setProperty("--mx", e.clientX - r.left + "px");
+            hero.style.setProperty("--my", e.clientY - r.top + "px");
+          });
+        }
+
+        /* ------------------------------------------------------------
+           PARTICLE NETWORK
+           ------------------------------------------------------------ */
+        var canvas = $("#particles");
+        if (canvas) {
+          var ctx = canvas.getContext("2d");
+          var W = 0,
+            H = 0,
+            dpr = 1;
+          var points = [];
+          var rafId = 0;
+          var colorA = [34, 211, 238];
+          var colorB = [129, 140, 248];
+          var mouse = { x: -9999, y: -9999, on: false };
+
+          function readColors() {
+            var cs = getComputedStyle(root);
+            var a = cs.getPropertyValue("--p1").split(",").map(Number);
+            var b = cs.getPropertyValue("--p2").split(",").map(Number);
+            if (
+              a.length === 3 &&
+              a.every(function (n) {
+                return !isNaN(n);
+              })
+            )
+              colorA = a;
+            if (
+              b.length === 3 &&
+              b.every(function (n) {
+                return !isNaN(n);
+              })
+            )
+              colorB = b;
+          }
+
+          function buildPoints() {
+            var area = W * H;
+            var count = Math.round(Math.min(110, Math.max(26, area / 17000)));
+            points = [];
+            for (var i = 0; i < count; i++) {
+              points.push({
+                x: Math.random() * W,
+                y: Math.random() * H,
+                vx: (Math.random() - 0.5) * 0.28,
+                vy: (Math.random() - 0.5) * 0.28,
+                r: Math.random() * 1.7 + 0.8,
+                a: Math.random() * 0.35 + 0.28,
+              });
+            }
+          }
+
+          function resizeCanvas() {
+            dpr = Math.min(window.devicePixelRatio || 1, 2);
+            W = canvas.clientWidth;
+            H = canvas.clientHeight;
+            canvas.width = Math.round(W * dpr);
+            canvas.height = Math.round(H * dpr);
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            buildPoints();
+            if (reduceMotion.matches) drawFrame(true);
+          }
+
+          function drawFrame(staticFrame) {
+            ctx.clearRect(0, 0, W, H);
+            var i, j, p, q, dx, dy, d2, d, alpha;
+            var LINK = 128;
+
+            if (!staticFrame) {
+              for (i = 0; i < points.length; i++) {
+                p = points[i];
+                p.x += p.vx;
+                p.y += p.vy;
+                if (p.x < -24) p.x = W + 24;
+                if (p.x > W + 24) p.x = -24;
+                if (p.y < -24) p.y = H + 24;
+                if (p.y > H + 24) p.y = -24;
+
+                if (mouse.on) {
+                  dx = p.x - mouse.x;
+                  dy = p.y - mouse.y;
+                  d2 = dx * dx + dy * dy;
+                  if (d2 < 19600 && d2 > 1) {
+                    d = Math.sqrt(d2);
+                    var force = ((140 - d) / 140) * 0.75;
+                    p.x += (dx / d) * force;
+                    p.y += (dy / d) * force;
+                  }
+                }
+              }
+            }
+
+            for (i = 0; i < points.length; i++) {
+              p = points[i];
+              for (j = i + 1; j < points.length; j++) {
+                q = points[j];
+                dx = p.x - q.x;
+                dy = p.y - q.y;
+                d2 = dx * dx + dy * dy;
+                if (d2 < LINK * LINK) {
+                  alpha = (1 - Math.sqrt(d2) / LINK) * 0.17;
+                  ctx.strokeStyle =
+                    "rgba(" +
+                    colorB[0] +
+                    "," +
+                    colorB[1] +
+                    "," +
+                    colorB[2] +
+                    "," +
+                    alpha.toFixed(3) +
+                    ")";
+                  ctx.lineWidth = 1;
+                  ctx.beginPath();
+                  ctx.moveTo(p.x, p.y);
+                  ctx.lineTo(q.x, q.y);
+                  ctx.stroke();
+                }
+              }
+            }
+
+            for (i = 0; i < points.length; i++) {
+              p = points[i];
+              ctx.beginPath();
+              ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+              ctx.fillStyle =
+                "rgba(" +
+                colorA[0] +
+                "," +
+                colorA[1] +
+                "," +
+                colorA[2] +
+                "," +
+                p.a +
+                ")";
+              ctx.fill();
+            }
+          }
+
+          function loop() {
+            drawFrame(false);
+            rafId = requestAnimationFrame(loop);
+          }
+
+          function start() {
+            if (rafId) return;
+            if (reduceMotion.matches) {
+              drawFrame(true);
+              return;
+            }
+            rafId = requestAnimationFrame(loop);
+          }
+
+          function stop() {
+            if (rafId) cancelAnimationFrame(rafId);
+            rafId = 0;
+          }
+
+          resizeCanvas();
+          readColors();
+          start();
+
+          window.addEventListener("resize", function () {
+            clearTimeout(canvas.__t);
+            canvas.__t = setTimeout(function () {
+              resizeCanvas();
+              if (reduceMotion.matches) drawFrame(true);
+            }, 180);
+          });
+
+          window.addEventListener(
+            "pointermove",
+            function (e) {
+              mouse.x = e.clientX;
+              mouse.y = e.clientY;
+              mouse.on = true;
+            },
+            { passive: true },
+          );
+          window.addEventListener("pointerleave", function () {
+            mouse.on = false;
+          });
+          document.addEventListener("mouseleave", function () {
+            mouse.on = false;
+          });
+
+          document.addEventListener("visibilitychange", function () {
+            if (document.hidden) stop();
+            else start();
+          });
+
+          if (reduceMotion.addEventListener) {
+            reduceMotion.addEventListener("change", function () {
+              stop();
+              start();
+            });
+          }
+
+          window.__particles = {
+            refresh: function () {
+              readColors();
+              if (reduceMotion.matches) drawFrame(true);
+            },
+          };
+        } else {
+          window.__particles = { refresh: function () {} };
+        }
+
+        /* ------------------------------------------------------------
+           ADMIN PANEL
+           ------------------------------------------------------------ */
+        var Admin = (function () {
+          var box = $("#admin");
+          if (!box) return null;
+
+          var loginView = $("#admin-login");
+          var loginForm = $("#admin-form");
+          var passInput = $("#admin-pass");
+          var errEl = $("#admin-err");
+          var bodyView = $("#admin-body");
+          var listEl = $("#admin-list");
+          var statsEl = $("#admin-stats");
+          var searchEl = $("#admin-search");
+          var typeEl = $("#admin-type-filter");
+          var statusWrap = $("#admin-status-filters");
+          var openLink = $("#admin-open");
+          var closeBtn = $("#admin-close");
+          var refreshBtn = $("#admin-refresh");
+          var exportBtn = $("#admin-export");
+          var logoutBtn = $("#admin-logout");
+
+          var rows = [];
+          var filter = { status: "all", type: "all", q: "" };
+          var logged = false;
+
+          function isLogged() {
+            try {
+              return sessionStorage.getItem("sirq-admin") === "1";
+            } catch (e) {
+              return false;
+            }
+          }
+          function setLogged(v) {
+            try {
+              if (v) sessionStorage.setItem("sirq-admin", "1");
+              else sessionStorage.removeItem("sirq-admin");
+            } catch (e) {}
+          }
+          function esc(s) {
+            return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+              return {
+                "&": "&amp;",
+                "<": "&lt;",
+                ">": "&gt;",
+                '"': "&quot;",
+                "'": "&#39;",
+              }[c];
+            });
+          }
+          function faDate(ts) {
+            var d = new Date(ts || Date.now());
+            try {
+              return d.toLocaleString("fa-IR", {
+                dateStyle: "short",
+                timeStyle: "short",
+              });
+            } catch (e) {
+              return d.toLocaleString("fa-IR");
+            }
+          }
+          function statusLabel(s) {
+            return s === "done" ? "انجام‌شده" : s === "read" ? "خوانده‌شده" : "جدید";
+          }
+
+          function showLogin() {
+            loginView.hidden = false;
+            bodyView.hidden = true;
+            refreshBtn.hidden = true;
+            exportBtn.hidden = true;
+            logoutBtn.hidden = true;
+            setTimeout(function () {
+              if (passInput) passInput.focus();
+            }, 260);
+          }
+
+          function showBody() {
+            loginView.hidden = true;
+            bodyView.hidden = false;
+            refreshBtn.hidden = false;
+            exportBtn.hidden = false;
+            logoutBtn.hidden = false;
+            load();
+          }
+
+          function open() {
+            box.classList.add("open");
+            box.setAttribute("aria-hidden", "false");
+            document.body.style.overflow = "hidden";
+            if (logged || isLogged()) {
+              logged = true;
+              showBody();
+            } else {
+              logged = false;
+              showLogin();
+            }
+          }
+
+          function close() {
+            box.classList.remove("open");
+            box.setAttribute("aria-hidden", "true");
+            document.body.style.overflow = "";
+            passInput.value = "";
+            errEl.textContent = "";
+          }
+
+          function load() {
+            listEl.innerHTML = '<div class="a-empty">در حال بارگذاری…</div>';
+            TicketStore.list()
+              .then(function (data) {
+                rows = data || [];
+                render();
+              })
+              .catch(function () {
+                rows = [];
+                statsEl.innerHTML = "";
+                listEl.innerHTML =
+                  '<div class="a-empty">خواندن تیکت‌ها ممکن نشد. اتصال رو چک کن.</div>';
+              });
+          }
+
+          function render() {
+            var newCount = 0;
+            var doneCount = 0;
+            rows.forEach(function (t) {
+              var st = t.status || "new";
+              if (st === "new") newCount++;
+              else if (st === "done") doneCount++;
+            });
+
+            statsEl.innerHTML =
+              '<div class="a-stat"><span>کل تیکت‌ها</span><b>' +
+              rows.length +
+              "</b></div>" +
+              '<div class="a-stat new"><span>جدید</span><b>' +
+              newCount +
+              "</b></div>" +
+              '<div class="a-stat done"><span>انجام‌شده</span><b>' +
+              doneCount +
+              "</b></div>";
+
+            var q = filter.q.toLowerCase();
+            var list = rows.filter(function (t) {
+              var st = t.status || "new";
+              if (filter.status !== "all" && st !== filter.status) return false;
+              if (filter.type !== "all" && t.type !== filter.type) return false;
+              if (q) {
+                var hay =
+                  (TYPE_LABEL[t.type] || "") +
+                  " " +
+                  (t.fields || [])
+                    .map(function (f) {
+                      return f.k + " " + f.v;
+                    })
+                    .join(" ");
+                if (hay.toLowerCase().indexOf(q) === -1) return false;
+              }
+              return true;
+            });
+
+            if (!list.length) {
+              listEl.innerHTML = '<div class="a-empty">تیکتی پیدا نشد.</div>';
+              return;
+            }
+
+            listEl.innerHTML = list
+              .map(function (t) {
+                var fields = (t.fields || [])
+                  .map(function (f) {
+                    return (
+                      "<div><dt>" +
+                      esc(f.k) +
+                      "</dt><dd>" +
+                      esc(f.v) +
+                      "</dd></div>"
+                    );
+                  })
+                  .join("");
+
+                return (
+                  '<article class="t-item" data-id="' +
+                  esc(t.id) +
+                  '">' +
+                  '<div class="t-top">' +
+                  '<span class="t-badge t-' +
+                  esc(t.type || "other") +
+                  '">' +
+                  esc(TYPE_LABEL[t.type] || "تیکت") +
+                  "</span>" +
+                  '<span class="t-time">' +
+                  esc(faDate(t.createdAt)) +
+                  "</span>" +
+                  '<span class="t-status s-' +
+                  esc(t.status || "new") +
+                  '">' +
+                  statusLabel(t.status) +
+                  "</span>" +
+                  "</div>" +
+                  '<dl class="t-fields">' +
+                  fields +
+                  "</dl>" +
+                  '<div class="t-acts">' +
+                  '<button type="button" data-act="read">خوانده شد</button>' +
+                  '<button type="button" data-act="done">انجام شد</button>' +
+                  '<button type="button" data-act="del" class="danger">حذف</button>' +
+                  "</div></article>"
+                );
+              })
+              .join("");
+          }
+
+          listEl.addEventListener("click", function (e) {
+            var btn = e.target.closest("[data-act]");
+            if (!btn) return;
+            var card = btn.closest(".t-item");
+            var id = card ? card.getAttribute("data-id") : null;
+            if (!id) return;
+            var act = btn.getAttribute("data-act");
+
+            if (act === "del") {
+              if (!window.confirm("این تیکت برای همیشه حذف بشه؟")) return;
+              TicketStore.remove(id)
+                .then(load)
+                .catch(function () {
+                  toast("حذف نشد.", true);
+                });
+              return;
+            }
+
+            var status = act === "done" ? "done" : "read";
+            TicketStore.update(id, { status: status })
+              .then(function () {
+                rows.forEach(function (t) {
+                  if (t.id === id) t.status = status;
+                });
+                render();
+              })
+              .catch(function () {
+                toast("ثبت نشد.", true);
+              });
+          });
+
+          loginForm.addEventListener("submit", function (e) {
+            e.preventDefault();
+            if (passInput.value === SIRQ.adminPassword) {
+              logged = true;
+              setLogged(true);
+              errEl.textContent = "";
+              passInput.value = "";
+              showBody();
+            } else {
+              errEl.textContent = "رمز اشتباهه.";
+              passInput.select();
+            }
+          });
+
+          statusWrap.addEventListener("click", function (e) {
+            var b = e.target.closest("button[data-status]");
+            if (!b) return;
+            filter.status = b.getAttribute("data-status");
+            Array.prototype.forEach.call(
+              statusWrap.querySelectorAll("button"),
+              function (x) {
+                x.classList.toggle("active", x === b);
+              },
+            );
+            render();
+          });
+
+          typeEl.addEventListener("change", function () {
+            filter.type = typeEl.value;
+            render();
+          });
+
+          var searchTimer = 0;
+          searchEl.addEventListener("input", function () {
+            clearTimeout(searchTimer);
+            searchTimer = setTimeout(function () {
+              filter.q = searchEl.value.trim();
+              render();
+            }, 180);
+          });
+
+          refreshBtn.addEventListener("click", load);
+
+          logoutBtn.addEventListener("click", function () {
+            logged = false;
+            setLogged(false);
+            rows = [];
+            showLogin();
+          });
+
+          closeBtn.addEventListener("click", close);
+
+          exportBtn.addEventListener("click", function () {
+            if (!rows.length) {
+              toast("چیزی برای خروجی نیست.", true);
+              return;
+            }
+            var blob = new Blob([JSON.stringify(rows, null, 2)], {
+              type: "application/json",
+            });
+            var a = document.createElement("a");
+            a.href = URL.createObjectURL(blob);
+            a.download = "sirq-tickets.json";
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+            setTimeout(function () {
+              URL.revokeObjectURL(a.href);
+            }, 2000);
+          });
+
+          if (openLink) {
+            openLink.addEventListener("click", function (e) {
+              e.preventDefault();
+              open();
+            });
+          }
+
+          box.addEventListener("click", function (e) {
+            if (e.target === box) close();
+          });
+
+          document.addEventListener("keydown", function (e) {
+            if (e.key === "Escape" && box.classList.contains("open")) close();
+          });
+
+          function checkHash() {
+            if (location.hash === "#admin") open();
+          }
+          window.addEventListener("hashchange", checkHash);
+          checkHash();
+
+          return { open: open, close: close };
+        })();
+      })();
+    </script>
+  </body>
+</html>
