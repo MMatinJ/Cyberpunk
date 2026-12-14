@@ -1704,6 +1704,18 @@
         grid-template-columns: repeat(3, minmax(0, 1fr));
         gap: 10px;
       }
+      .a-note {
+        padding: 10px 14px;
+        border-radius: 12px;
+        border: 1px dashed var(--line-strong);
+        background: var(--card);
+        color: var(--muted);
+        font-size: 0.78rem;
+        line-height: 1.9;
+      }
+      .a-note b {
+        color: var(--text);
+      }
       .a-stat {
         padding: 11px 14px;
         border-radius: 14px;
@@ -2935,6 +2947,7 @@
         </div>
 
         <div class="admin-body" id="admin-body" hidden>
+          <div class="a-note" id="admin-note" hidden></div>
           <div class="admin-stats" id="admin-stats"></div>
 
           <div class="admin-tools">
@@ -3917,6 +3930,14 @@
             refreshBtn.hidden = false;
             exportBtn.hidden = false;
             logoutBtn.hidden = false;
+            var note = $("#admin-note");
+            if (note && !TicketStore.online) {
+              note.hidden = false;
+              note.innerHTML =
+                "<b>حالت آفلاین:</b> تیکت‌ها فقط روی همین مرورگر ذخیره می‌شن. " +
+                "برای دیدن تیکت همه‌ی کاربرا، آدرس دیتابیس Firebase رو در " +
+                "<b>SIRQ.dbUrl</b> بذار.";
+            }
             load();
           }
 
