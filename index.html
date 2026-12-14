@@ -139,7 +139,10 @@
         --c2: #818cf8;
         --c3: #f472b6;
         --grad: linear-gradient(120deg, var(--c1), var(--c2) 52%, var(--c3));
-        --btn-grad: linear-gradient(120deg, #0e7490, #4338ca 55%, #7e22ce);
+        --btn-grad: linear-gradient(180deg, #4f46e5, #3730a3);
+        --shadow-card: 0 40px 90px -50px rgba(0, 0, 0, 0.85);
+        --shadow-soft: 0 22px 48px -34px rgba(0, 0, 0, 0.9);
+        --inset-deep: inset 0 -40px 60px -54px rgba(0, 0, 0, 0.7);
 
         --p1: 34, 211, 238;
         --p2: 129, 140, 248;
@@ -177,7 +180,10 @@
         --c2: #6366f1;
         --c3: #db2777;
         --grad: linear-gradient(120deg, var(--c1), var(--c2) 52%, var(--c3));
-        --btn-grad: linear-gradient(120deg, #0891b2, #4f46e5 55%, #9333ea);
+        --btn-grad: linear-gradient(180deg, #6366f1, #4338ca);
+        --shadow-card: 0 30px 70px -42px rgba(30, 41, 90, 0.26);
+        --shadow-soft: 0 18px 40px -30px rgba(30, 41, 90, 0.24);
+        --inset-deep: inset 0 -30px 50px -60px rgba(30, 41, 90, 0.1);
 
         --p1: 8, 145, 178;
         --p2: 99, 102, 241;
@@ -426,14 +432,14 @@
         background: var(--header);
         backdrop-filter: blur(20px) saturate(165%);
         -webkit-backdrop-filter: blur(20px) saturate(165%);
-        box-shadow: 0 22px 48px -34px rgba(0, 0, 0, 0.9);
+        box-shadow: var(--shadow-soft);
         transition:
           background-color 0.6s var(--ease),
           box-shadow 0.4s var(--ease),
           border-color 0.4s var(--ease);
       }
       header.scrolled {
-        box-shadow: 0 28px 58px -30px rgba(0, 0, 0, 0.95);
+        box-shadow: var(--shadow-card);
       }
 
       .logo {
@@ -865,7 +871,7 @@
         -webkit-backdrop-filter: blur(24px) saturate(200%) brightness(1.04);
         box-shadow:
           inset 0 1px 0 var(--glass-top),
-          0 22px 52px -34px rgba(0, 0, 0, 0.8);
+          var(--shadow-soft);
         overflow-x: auto;
         overflow-y: hidden;
         scrollbar-width: none;
@@ -948,8 +954,8 @@
         -webkit-backdrop-filter: blur(34px) saturate(190%);
         box-shadow:
           inset 0 1px 0 var(--glass-top),
-          inset 0 -40px 60px -54px rgba(0, 0, 0, 0.7),
-          0 40px 90px -50px rgba(0, 0, 0, 0.8);
+          var(--inset-deep),
+          var(--shadow-card);
         overflow: hidden;
       }
 
@@ -1281,7 +1287,7 @@
         align-items: center;
         gap: 13px;
         padding: 15px 16px;
-        border-radius: 20px;
+        border-radius: 17px;
         border: 1px solid var(--line);
         background: var(--card);
         transition:
@@ -1301,9 +1307,9 @@
         flex: none;
         display: grid;
         place-items: center;
-        width: 46px;
+        width: 70px;
         height: 46px;
-        border-radius: 14px;
+        border-radius: 100px;
         background: var(--grad);
         color: #fff;
         font-family: var(--font-display);
@@ -1347,7 +1353,7 @@
       .m-link {
         display: grid;
         place-items: center;
-        width: 34px;
+        width: 55px;
         height: 34px;
         border-radius: 10px;
         border: 1px solid var(--line);
@@ -1597,7 +1603,7 @@
         -webkit-backdrop-filter: blur(28px) saturate(200%) brightness(1.04);
         box-shadow:
           inset 0 1px 0 var(--glass-top),
-          0 40px 110px -40px rgba(0, 0, 0, 0.95);
+          var(--shadow-card);
         overflow: hidden;
         transform: translateY(22px) scale(0.985);
         transition: transform 0.5s var(--ease);
@@ -2157,7 +2163,7 @@
       <section class="hero">
         <span class="eyebrow" data-reveal>
           <span class="dot" aria-hidden="true"></span>
-          تیم‌اسپیک ۳ · جامعه فعال
+          تیم‌اسپیک ۳
         </span>
 
         <h1 class="title" data-reveal style="--d: 70ms">سایبرپاینک</h1>
